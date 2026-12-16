@@ -1,0 +1,4407 @@
+metadata:
+  id: rhel9-cui-enhanced
+  type: ControlCatalog
+  gemara-version: 1.2.0
+  description: "Combined ControlCatalog for the 'cui_enhanced' profile on RHEL9: nist_800_172-rhel9, nist_800_171-rhel9. Requirement ids are unique per catalog, as complyctl requires."
+  author:
+    id: complianceascode
+    name: ComplianceAsCode Project
+    type: Software
+    uri: https://github.com/ComplianceAsCode/content
+  version: Revision 3
+  date: '2026-12-16T01:21:07Z'
+  applicability-groups:
+    - id: rhel9-default
+      title: RHEL9 Default Baseline
+      description: NIST Special Publication 800-172 Revision 3 (Enhanced Security Requirements for Protecting CUI) Default level for RHEL9
+title: Enhanced Security Requirements for Protecting Controlled Unclassified Information (NIST 800-172)
+groups:
+  - id: controls
+    title: NIST Special Publication 800-172 Revision 3 (Enhanced Security Requirements for Protecting CUI)
+    description: NIST Special Publication 800-172 Revision 3 (Enhanced Security Requirements for Protecting CUI) controls
+controls:
+  - id: 03.01.01E
+    title: Dual Authorization
+    objective: Dual Authorization
+    group: controls
+    assessment-requirements:
+      - id: accounts_umask_etc_bashrc
+        state: Active
+        text: Rule 'accounts_umask_etc_bashrc' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_umask_etc_login_defs
+        state: Active
+        text: Rule 'accounts_umask_etc_login_defs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_umask_etc_profile
+        state: Active
+        text: Rule 'accounts_umask_etc_profile' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_immutable
+        state: Active
+        text: Rule 'audit_rules_immutable' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dir_perms_world_writable_sticky_bits
+        state: Active
+        text: Rule 'dir_perms_world_writable_sticky_bits' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: ensure_pam_wheel_group_empty
+        state: Active
+        text: Rule 'ensure_pam_wheel_group_empty' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_at_allow_exists
+        state: Active
+        text: Rule 'file_at_allow_exists' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_at_deny_not_exist
+        state: Active
+        text: Rule 'file_at_deny_not_exist' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_cron_allow_exists
+        state: Active
+        text: Rule 'file_cron_allow_exists' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_cron_deny_not_exist
+        state: Active
+        text: Rule 'file_cron_deny_not_exist' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_etc_security_opasswd
+        state: Active
+        text: Rule 'file_etc_security_opasswd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_at_allow
+        state: Active
+        text: Rule 'file_groupowner_at_allow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_backup_etc_group
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_allow
+        state: Active
+        text: Rule 'file_groupowner_cron_allow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_d
+        state: Active
+        text: Rule 'file_groupowner_cron_d' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_daily
+        state: Active
+        text: Rule 'file_groupowner_cron_daily' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_hourly
+        state: Active
+        text: Rule 'file_groupowner_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_monthly
+        state: Active
+        text: Rule 'file_groupowner_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_cron_weekly
+        state: Active
+        text: Rule 'file_groupowner_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_crontab
+        state: Active
+        text: Rule 'file_groupowner_crontab' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_group
+        state: Active
+        text: Rule 'file_groupowner_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_issue
+        state: Active
+        text: Rule 'file_groupowner_etc_issue' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_issue_net
+        state: Active
+        text: Rule 'file_groupowner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_motd
+        state: Active
+        text: Rule 'file_groupowner_etc_motd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_etc_shells
+        state: Active
+        text: Rule 'file_groupowner_etc_shells' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_grub2_cfg
+        state: Active
+        text: Rule 'file_groupowner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_sshd_config
+        state: Active
+        text: Rule 'file_groupowner_sshd_config' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupowner_user_cfg
+        state: Active
+        text: Rule 'file_groupowner_user_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupownership_sshd_private_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_backup_etc_group
+        state: Active
+        text: Rule 'file_owner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_owner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_allow
+        state: Active
+        text: Rule 'file_owner_cron_allow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_d
+        state: Active
+        text: Rule 'file_owner_cron_d' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_daily
+        state: Active
+        text: Rule 'file_owner_cron_daily' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_hourly
+        state: Active
+        text: Rule 'file_owner_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_monthly
+        state: Active
+        text: Rule 'file_owner_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_cron_weekly
+        state: Active
+        text: Rule 'file_owner_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_crontab
+        state: Active
+        text: Rule 'file_owner_crontab' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_group
+        state: Active
+        text: Rule 'file_owner_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_issue
+        state: Active
+        text: Rule 'file_owner_etc_issue' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_issue_net
+        state: Active
+        text: Rule 'file_owner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_motd
+        state: Active
+        text: Rule 'file_owner_etc_motd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_passwd
+        state: Active
+        text: Rule 'file_owner_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_shadow
+        state: Active
+        text: Rule 'file_owner_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_etc_shells
+        state: Active
+        text: Rule 'file_owner_etc_shells' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_grub2_cfg
+        state: Active
+        text: Rule 'file_owner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_sshd_config
+        state: Active
+        text: Rule 'file_owner_sshd_config' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_owner_user_cfg
+        state: Active
+        text: Rule 'file_owner_user_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_ownership_sshd_private_key
+        state: Active
+        text: Rule 'file_ownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_ownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_ownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_at_allow
+        state: Active
+        text: Rule 'file_permissions_at_allow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_backup_etc_group
+        state: Active
+        text: Rule 'file_permissions_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_backup_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_backup_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_allow
+        state: Active
+        text: Rule 'file_permissions_cron_allow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_d
+        state: Active
+        text: Rule 'file_permissions_cron_d' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_daily
+        state: Active
+        text: Rule 'file_permissions_cron_daily' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_hourly
+        state: Active
+        text: Rule 'file_permissions_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_monthly
+        state: Active
+        text: Rule 'file_permissions_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_cron_weekly
+        state: Active
+        text: Rule 'file_permissions_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_crontab
+        state: Active
+        text: Rule 'file_permissions_crontab' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_group
+        state: Active
+        text: Rule 'file_permissions_etc_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_issue
+        state: Active
+        text: Rule 'file_permissions_etc_issue' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_issue_net
+        state: Active
+        text: Rule 'file_permissions_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_motd
+        state: Active
+        text: Rule 'file_permissions_etc_motd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_etc_shells
+        state: Active
+        text: Rule 'file_permissions_etc_shells' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_grub2_cfg
+        state: Active
+        text: Rule 'file_permissions_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_sshd_config
+        state: Active
+        text: Rule 'file_permissions_sshd_config' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_sshd_private_key
+        state: Active
+        text: Rule 'file_permissions_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_sshd_pub_key
+        state: Active
+        text: Rule 'file_permissions_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_unauthorized_world_writable
+        state: Active
+        text: Rule 'file_permissions_unauthorized_world_writable' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_ungroupowned
+        state: Active
+        text: Rule 'file_permissions_ungroupowned' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_user_cfg
+        state: Active
+        text: Rule 'file_permissions_user_cfg' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: grub2_enable_selinux
+        state: Active
+        text: Rule 'grub2_enable_selinux' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: grub2_password
+        state: Active
+        text: Rule 'grub2_password' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_dev_shm_nodev
+        state: Active
+        text: Rule 'mount_option_dev_shm_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_dev_shm_noexec
+        state: Active
+        text: Rule 'mount_option_dev_shm_noexec' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_dev_shm_nosuid
+        state: Active
+        text: Rule 'mount_option_dev_shm_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_home_nodev
+        state: Active
+        text: Rule 'mount_option_home_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_home_nosuid
+        state: Active
+        text: Rule 'mount_option_home_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_tmp_noexec' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_audit_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_audit_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_audit_noexec' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_audit_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_noexec' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_log_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_nodev
+        state: Active
+        text: Rule 'mount_option_var_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_nosuid
+        state: Active
+        text: Rule 'mount_option_var_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_tmp_nodev
+        state: Active
+        text: Rule 'mount_option_var_tmp_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_var_tmp_noexec' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_var_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_var_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_files_unowned_by_user
+        state: Active
+        text: Rule 'no_files_unowned_by_user' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_libselinux_installed
+        state: Active
+        text: Rule 'package_libselinux_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_mcstrans_removed
+        state: Active
+        text: Rule 'package_mcstrans_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_setroubleshoot_removed
+        state: Active
+        text: Rule 'package_setroubleshoot_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: rsyslog_filecreatemode
+        state: Active
+        text: Rule 'rsyslog_filecreatemode' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: rsyslog_files_groupownership
+        state: Active
+        text: Rule 'rsyslog_files_groupownership' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: rsyslog_files_ownership
+        state: Active
+        text: Rule 'rsyslog_files_ownership' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: rsyslog_files_permissions
+        state: Active
+        text: Rule 'rsyslog_files_permissions' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: selinux_not_disabled
+        state: Active
+        text: Rule 'selinux_not_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: selinux_policytype
+        state: Active
+        text: Rule 'selinux_policytype' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: selinux_state
+        state: Active
+        text: Rule 'selinux_state' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_limit_user_access
+        state: Active
+        text: Rule 'sshd_limit_user_access' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: use_pam_wheel_group_for_su
+        state: Active
+        text: Rule 'use_pam_wheel_group_for_su' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_accounts_user_umask
+        state: Active
+        text: Variable 'var_accounts_user_umask' is set to '027'
+        applicability:
+          - rhel9-default
+      - id: var_pam_wheel_group_for_su
+        state: Active
+        text: Variable 'var_pam_wheel_group_for_su' is set to 'cis'
+        applicability:
+          - rhel9-default
+      - id: var_selinux_policy_name
+        state: Active
+        text: Variable 'var_selinux_policy_name' is set to 'targeted'
+        applicability:
+          - rhel9-default
+      - id: var_selinux_state
+        state: Active
+        text: Variable 'var_selinux_state' is set to 'enforcing'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.02E
+    title: Non-Organizationally Owned Systems - Restricted Use
+    objective: Non-Organizationally Owned Systems - Restricted Use
+    group: controls
+    assessment-requirements:
+      - id: 03.01.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.04E
+    title: Concurrent Session Control
+    objective: Concurrent Session Control
+    group: controls
+    assessment-requirements:
+      - id: 03.01.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.05E
+    title: Automated Monitoring and Control for Remote Access
+    objective: Automated Monitoring and Control for Remote Access
+    group: controls
+    assessment-requirements:
+      - id: configure_custom_crypto_policy_cis
+        state: Active
+        text: Rule 'configure_custom_crypto_policy_cis' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.06E
+    title: Protection of Remote Access Mechanism Information
+    objective: Protection of Remote Access Mechanism Information
+    group: controls
+    assessment-requirements:
+      - id: 03.01.06E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_custom_crypto_policy_cis (declared by 03.01.05E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.07E
+    title: Automated Audit Actions for Account Management
+    objective: Automated Audit Actions for Account Management
+    group: controls
+    assessment-requirements:
+      - id: 03.01.07E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.08E
+    title: Account Monitoring for Atypical Usage
+    objective: Account Monitoring for Atypical Usage
+    group: controls
+    assessment-requirements:
+      - id: 03.01.08E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.09E
+    title: Attribute-Based Access Control
+    objective: Attribute-Based Access Control
+    group: controls
+    assessment-requirements:
+      - id: 03.01.09E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_umask_etc_bashrc (declared by 03.01.01E); accounts_umask_etc_login_defs (declared by 03.01.01E); accounts_umask_etc_profile (declared by 03.01.01E); audit_rules_immutable (declared by 03.01.01E); dir_perms_world_writable_sticky_bits (declared by 03.01.01E); ensure_pam_wheel_group_empty (declared by 03.01.01E); file_at_allow_exists (declared by 03.01.01E); file_at_deny_not_exist (declared by 03.01.01E); file_cron_allow_exists (declared by 03.01.01E); file_cron_deny_not_exist (declared by 03.01.01E); file_etc_security_opasswd (declared by 03.01.01E); file_groupowner_at_allow (declared by 03.01.01E); and 108 more.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.10E
+    title: Object Security Attributes
+    objective: Object Security Attributes
+    group: controls
+    assessment-requirements:
+      - id: 03.01.10E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.11E
+    title: Role-Based Access Control
+    objective: Role-Based Access Control
+    group: controls
+    assessment-requirements:
+      - id: 03.01.11E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_umask_etc_bashrc (declared by 03.01.01E); accounts_umask_etc_login_defs (declared by 03.01.01E); accounts_umask_etc_profile (declared by 03.01.01E); audit_rules_immutable (declared by 03.01.01E); dir_perms_world_writable_sticky_bits (declared by 03.01.01E); ensure_pam_wheel_group_empty (declared by 03.01.01E); file_at_allow_exists (declared by 03.01.01E); file_at_deny_not_exist (declared by 03.01.01E); file_cron_allow_exists (declared by 03.01.01E); file_cron_deny_not_exist (declared by 03.01.01E); file_etc_security_opasswd (declared by 03.01.01E); file_groupowner_at_allow (declared by 03.01.01E); and 108 more.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.12E
+    title: Physical or Logical Separation of CUI Flows
+    objective: Physical or Logical Separation of CUI Flows
+    group: controls
+    assessment-requirements:
+      - id: 03.01.12E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.13E
+    title: Metadata
+    objective: Metadata
+    group: controls
+    assessment-requirements:
+      - id: 03.01.13E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.14E
+    title: Security Policy Filters
+    objective: Security Policy Filters
+    group: controls
+    assessment-requirements:
+      - id: 03.01.14E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.15E
+    title: Data Type Identifiers
+    objective: Data Type Identifiers
+    group: controls
+    assessment-requirements:
+      - id: 03.01.15E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.16E
+    title: Decomposition into Policy-Relevant Subcomponents
+    objective: Decomposition into Policy-Relevant Subcomponents
+    group: controls
+    assessment-requirements:
+      - id: 03.01.16E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.17E
+    title: Detection of Unsanctioned CUI
+    objective: Detection of Unsanctioned CUI
+    group: controls
+    assessment-requirements:
+      - id: 03.01.17E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.01E
+    title: Advanced Literacy and Awareness Training
+    objective: Advanced Literacy and Awareness Training
+    group: controls
+    assessment-requirements:
+      - id: 03.02.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.02E
+    title: Literacy and Awareness Training Practical Exercises
+    objective: Literacy and Awareness Training Practical Exercises
+    group: controls
+    assessment-requirements:
+      - id: 03.02.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.03E
+    title: Literacy and Awareness Training Feedback
+    objective: Literacy and Awareness Training Feedback
+    group: controls
+    assessment-requirements:
+      - id: 03.02.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.04E
+    title: Anti-Counterfeit Training
+    objective: Anti-Counterfeit Training
+    group: controls
+    assessment-requirements:
+      - id: 03.02.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.01E
+    title: Protection of Audit Record Storage in Separate Physical Systems or Components
+    objective: Protection of Audit Record Storage in Separate Physical Systems or Components
+    group: controls
+    assessment-requirements:
+      - id: file_groupownership_audit_configuration
+        state: Active
+        text: Rule 'file_groupownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_ownership_audit_binaries
+        state: Active
+        text: Rule 'file_ownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_ownership_audit_configuration
+        state: Active
+        text: Rule 'file_ownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.02E
+    title: Real-Time Alerts for Audit Processing Failures
+    objective: Real-Time Alerts for Audit Processing Failures
+    group: controls
+    assessment-requirements:
+      - id: auditd_data_disk_error_action
+        state: Active
+        text: Rule 'auditd_data_disk_error_action' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: auditd_data_disk_full_action
+        state: Active
+        text: Rule 'auditd_data_disk_full_action' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_postfix_installed
+        state: Active
+        text: Rule 'package_postfix_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_auditd_disk_error_action
+        state: Active
+        text: Variable 'var_auditd_disk_error_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-default
+      - id: var_auditd_disk_full_action
+        state: Active
+        text: Variable 'var_auditd_disk_full_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.03E
+    title: Dual Authorization for Audit Information and Actions
+    objective: Dual Authorization for Audit Information and Actions
+    group: controls
+    assessment-requirements:
+      - id: 03.03.03E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): audit_rules_immutable (declared by 03.01.01E); file_groupownership_audit_configuration (declared by 03.03.01E); file_ownership_audit_binaries (declared by 03.03.01E); file_ownership_audit_configuration (declared by 03.03.01E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.04E
+    title: Integrated Analysis of Audit Records
+    objective: Integrated Analysis of Audit Records
+    group: controls
+    assessment-requirements:
+      - id: 03.03.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.02E
+    title: Automated Unauthorized Component Detection
+    objective: Automated Unauthorized Component Detection
+    group: controls
+    assessment-requirements:
+      - id: accounts_password_pam_modules_in_authselect_profile
+        state: Active
+        text: Rule 'accounts_password_pam_modules_in_authselect_profile' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_user_interactive_home_directory_exists
+        state: Active
+        text: Rule 'accounts_user_interactive_home_directory_exists' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_media_export
+        state: Active
+        text: Rule 'audit_rules_media_export' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: banner_etc_issue_cis
+        state: Active
+        text: Rule 'banner_etc_issue_cis' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: banner_etc_issue_net_cis
+        state: Active
+        text: Rule 'banner_etc_issue_net_cis' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: banner_etc_motd_cis
+        state: Active
+        text: Rule 'banner_etc_motd_cis' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: coredump_disable_backtraces
+        state: Active
+        text: Rule 'coredump_disable_backtraces' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: chronyd_run_as_chrony_user
+        state: Active
+        text: Rule 'chronyd_run_as_chrony_user' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: coredump_disable_storage
+        state: Active
+        text: Rule 'coredump_disable_storage' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_db_up_to_date
+        state: Active
+        text: Rule 'dconf_db_up_to_date' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_disable_user_list
+        state: Active
+        text: Rule 'dconf_gnome_disable_user_list' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: disable_host_auth
+        state: Active
+        text: Rule 'disable_host_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: enable_authselect
+        state: Active
+        text: Rule 'enable_authselect' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_home_directories
+        state: Active
+        text: Rule 'file_permissions_home_directories' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_empty_passwords
+        state: Active
+        text: Rule 'no_empty_passwords' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_empty_passwords_etc_shadow
+        state: Active
+        text: Rule 'no_empty_passwords_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_pam_pwquality_installed
+        state: Active
+        text: Rule 'package_pam_pwquality_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_rsync_removed
+        state: Active
+        text: Rule 'package_rsync_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_samba_removed
+        state: Active
+        text: Rule 'package_samba_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_squid_removed
+        state: Active
+        text: Rule 'package_squid_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_tmp
+        state: Active
+        text: Rule 'partition_for_tmp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_var_log
+        state: Active
+        text: Rule 'partition_for_var_log' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_nfs_disabled
+        state: Active
+        text: Rule 'service_nfs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_rpcbind_disabled
+        state: Active
+        text: Rule 'service_rpcbind_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_disable_gssapi_auth
+        state: Active
+        text: Rule 'sshd_disable_gssapi_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_login_grace_time
+        state: Active
+        text: Rule 'sshd_set_login_grace_time' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_kernel_randomize_va_space
+        state: Active
+        text: Rule 'sysctl_kernel_randomize_va_space' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_kernel_yama_ptrace_scope
+        state: Active
+        text: Rule 'sysctl_kernel_yama_ptrace_scope' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_log_martians' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_rp_filter' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_secure_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_send_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_log_martians' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_rp_filter' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_secure_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_send_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_ip_forward
+        state: Active
+        text: Rule 'sysctl_net_ipv4_ip_forward' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_ra' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_forwarding
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_forwarding' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_ra' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: cis_banner_text
+        state: Active
+        text: Variable 'cis_banner_text' is set to 'cis'
+        applicability:
+          - rhel9-default
+      - id: dconf_login_banner_contents
+        state: Active
+        text: Variable 'dconf_login_banner_contents' is set to 'cis_default'
+        applicability:
+          - rhel9-default
+      - id: dconf_login_banner_text
+        state: Active
+        text: Variable 'dconf_login_banner_text' is set to 'cis_banners'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_log_martians_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_log_martians_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_rp_filter_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_rp_filter_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_all_secure_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_secure_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_log_martians_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_log_martians_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_rp_filter_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_rp_filter_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_conf_default_secure_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_secure_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_ra_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_ra_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_all_forwarding_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_forwarding_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_ra_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_ra_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv6_conf_default_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-default
+      - id: var_authselect_profile
+        state: Active
+        text: Variable 'var_authselect_profile' is set to 'sssd'
+        applicability:
+          - rhel9-default
+      - id: var_sshd_set_login_grace_time
+        state: Active
+        text: Variable 'var_sshd_set_login_grace_time' is set to '60'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.03E
+    title: Automation Maintenance of System Component Inventory
+    objective: Automation Maintenance of System Component Inventory
+    group: controls
+    assessment-requirements:
+      - id: 03.04.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.04E
+    title: Automation Support for Baseline Configuration
+    objective: Automation Support for Baseline Configuration
+    group: controls
+    assessment-requirements:
+      - id: 03.04.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.05E
+    title: Dual Authorization for System Changes
+    objective: Dual Authorization for System Changes
+    group: controls
+    assessment-requirements:
+      - id: 03.04.05E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.06E
+    title: Retention of Previous Configurations
+    objective: Retention of Previous Configurations
+    group: controls
+    assessment-requirements:
+      - id: 03.04.06E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.07E
+    title: Testing, Validation, and Documentation of Changes
+    objective: Testing, Validation, and Documentation of Changes
+    group: controls
+    assessment-requirements:
+      - id: 03.04.07E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.08E
+    title: Centralized Repository
+    objective: Centralized Repository
+    group: controls
+    assessment-requirements:
+      - id: 03.04.08E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.01E
+    title: Cryptographic Bidirectional Authentication
+    objective: Cryptographic Bidirectional Authentication
+    group: controls
+    assessment-requirements:
+      - id: dconf_gnome_disable_automount
+        state: Active
+        text: Rule 'dconf_gnome_disable_automount' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_disable_automount_open
+        state: Active
+        text: Rule 'dconf_gnome_disable_automount_open' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_usb-storage_disabled
+        state: Active
+        text: Rule 'kernel_module_usb-storage_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.02E
+    title: Password Managers
+    objective: Password Managers
+    group: controls
+    assessment-requirements:
+      - id: accounts_minimum_age_login_defs
+        state: Active
+        text: Rule 'accounts_minimum_age_login_defs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_all_shadowed
+        state: Active
+        text: Rule 'accounts_password_all_shadowed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_last_change_is_in_past
+        state: Active
+        text: Rule 'accounts_password_last_change_is_in_past' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_dictcheck
+        state: Active
+        text: Rule 'accounts_password_pam_dictcheck' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_difok
+        state: Active
+        text: Rule 'accounts_password_pam_difok' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_enforce_root
+        state: Active
+        text: Rule 'accounts_password_pam_enforce_root' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_maxrepeat
+        state: Active
+        text: Rule 'accounts_password_pam_maxrepeat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_maxsequence
+        state: Active
+        text: Rule 'accounts_password_pam_maxsequence' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_minclass
+        state: Active
+        text: Rule 'accounts_password_pam_minclass' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_minlen
+        state: Active
+        text: Rule 'accounts_password_pam_minlen' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_pwhistory_enforce_for_root
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_enforce_for_root' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_set_min_life_existing
+        state: Active
+        text: Rule 'accounts_password_set_min_life_existing' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_set_warn_age_existing
+        state: Active
+        text: Rule 'accounts_password_set_warn_age_existing' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_warn_age_login_defs
+        state: Active
+        text: Rule 'accounts_password_warn_age_login_defs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: ensure_root_password_configured
+        state: Active
+        text: Rule 'ensure_root_password_configured' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: set_password_hashing_algorithm_libuserconf
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_libuserconf' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: set_password_hashing_algorithm_logindefs
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_logindefs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: set_password_hashing_algorithm_passwordauth
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_passwordauth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: set_password_hashing_algorithm_systemauth
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_systemauth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_accounts_maximum_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_maximum_age_login_defs' is set to '365'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_minimum_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_minimum_age_login_defs' is set to '1'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_password_warn_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_password_warn_age_login_defs' is set to '7'
+        applicability:
+          - rhel9-default
+      - id: var_password_hashing_algorithm
+        state: Active
+        text: Variable 'var_password_hashing_algorithm' is set to 'SHA512'
+        applicability:
+          - rhel9-default
+      - id: var_password_hashing_algorithm_pam
+        state: Active
+        text: Variable 'var_password_hashing_algorithm_pam' is set to 'sha512'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_dictcheck
+        state: Active
+        text: Variable 'var_password_pam_dictcheck' is set to '1'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_difok
+        state: Active
+        text: Variable 'var_password_pam_difok' is set to '2'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_maxrepeat
+        state: Active
+        text: Variable 'var_password_pam_maxrepeat' is set to '3'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_maxsequence
+        state: Active
+        text: Variable 'var_password_pam_maxsequence' is set to '3'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_minclass
+        state: Active
+        text: Variable 'var_password_pam_minclass' is set to '4'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_minlen
+        state: Active
+        text: Variable 'var_password_pam_minlen' is set to '14'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.03E
+    title: Device Attestation
+    objective: Device Attestation
+    group: controls
+    assessment-requirements:
+      - id: 03.05.03E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): dconf_gnome_disable_automount (declared by 03.05.01E); dconf_gnome_disable_automount_open (declared by 03.05.01E); kernel_module_usb-storage_disabled (declared by 03.05.01E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.04E
+    title: No Embedded Unencrypted Static Authenticators
+    objective: No Embedded Unencrypted Static Authenticators
+    group: controls
+    assessment-requirements:
+      - id: 03.05.04E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_minimum_age_login_defs (declared by 03.05.02E); accounts_password_all_shadowed (declared by 03.05.02E); accounts_password_last_change_is_in_past (declared by 03.05.02E); accounts_password_pam_dictcheck (declared by 03.05.02E); accounts_password_pam_difok (declared by 03.05.02E); accounts_password_pam_enforce_root (declared by 03.05.02E); accounts_password_pam_maxrepeat (declared by 03.05.02E); accounts_password_pam_maxsequence (declared by 03.05.02E); accounts_password_pam_minclass (declared by 03.05.02E); accounts_password_pam_minlen (declared by 03.05.02E); accounts_password_pam_pwhistory_enforce_for_root (declared by 03.05.02E); accounts_password_set_min_life_existing (declared by 03.05.02E); and 8 more.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.05E
+    title: Expiration of Cached Authenticators
+    objective: Expiration of Cached Authenticators
+    group: controls
+    assessment-requirements:
+      - id: 03.05.05E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_minimum_age_login_defs (declared by 03.05.02E); accounts_password_all_shadowed (declared by 03.05.02E); accounts_password_last_change_is_in_past (declared by 03.05.02E); accounts_password_pam_dictcheck (declared by 03.05.02E); accounts_password_pam_difok (declared by 03.05.02E); accounts_password_pam_enforce_root (declared by 03.05.02E); accounts_password_pam_maxrepeat (declared by 03.05.02E); accounts_password_pam_maxsequence (declared by 03.05.02E); accounts_password_pam_minclass (declared by 03.05.02E); accounts_password_pam_minlen (declared by 03.05.02E); accounts_password_pam_pwhistory_enforce_for_root (declared by 03.05.02E); accounts_password_set_min_life_existing (declared by 03.05.02E); and 8 more.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.06E
+    title: Identity Proofing
+    objective: Identity Proofing
+    group: controls
+    assessment-requirements:
+      - id: 03.05.06E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.07E
+    title: Identity Providers and Authorization Servers
+    objective: Identity Providers and Authorization Servers
+    group: controls
+    assessment-requirements:
+      - id: 03.05.07E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.01E
+    title: Security Operations Center
+    objective: Security Operations Center
+    group: controls
+    assessment-requirements:
+      - id: 03.06.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.02E
+    title: Integrated Incident Response Team
+    objective: Integrated Incident Response Team
+    group: controls
+    assessment-requirements:
+      - id: 03.06.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.03E
+    title: Behavior Analysis
+    objective: Behavior Analysis
+    group: controls
+    assessment-requirements:
+      - id: 03.06.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.04E
+    title: Automated Tracking, Data Collection, and Analysis for Incident Monitoring
+    objective: Automated Tracking, Data Collection, and Analysis for Incident Monitoring
+    group: controls
+    assessment-requirements:
+      - id: 03.06.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.07.01E
+    title: Software Updates and Patches for Maintenance Tools
+    objective: Software Updates and Patches for Maintenance Tools
+    group: controls
+    assessment-requirements:
+      - id: 03.07.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.01E
+    title: Dual Authorization for Media Sanitization
+    objective: Dual Authorization for Media Sanitization
+    group: controls
+    assessment-requirements:
+      - id: 03.08.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.02E
+    title: Dual Authorization for System Backup Deletion and Destruction
+    objective: Dual Authorization for System Backup Deletion and Destruction
+    group: controls
+    assessment-requirements:
+      - id: 03.08.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.03E
+    title: Testing System Backups for Reliability and Integrity
+    objective: Testing System Backups for Reliability and Integrity
+    group: controls
+    assessment-requirements:
+      - id: 03.08.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.04E
+    title: System Recovery and Reconstitution
+    objective: System Recovery and Reconstitution
+    group: controls
+    assessment-requirements:
+      - id: 03.08.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.09.03E
+    title: Access Agreements
+    objective: Access Agreements
+    group: controls
+    assessment-requirements:
+      - id: 03.09.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.09.04E
+    title: Citizenship Requirements
+    objective: Citizenship Requirements
+    group: controls
+    assessment-requirements:
+      - id: 03.09.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.01E
+    title: Intrusion Alarms and Surveillance Equipment
+    objective: Intrusion Alarms and Surveillance Equipment
+    group: controls
+    assessment-requirements:
+      - id: 03.10.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.02E
+    title: Delivery and Removal of System Components
+    objective: Delivery and Removal of System Components
+    group: controls
+    assessment-requirements:
+      - id: 03.10.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.01E
+    title: Threat Awareness Program
+    objective: Threat Awareness Program
+    group: controls
+    assessment-requirements:
+      - id: 03.11.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.02E
+    title: Threat Hunting
+    objective: Threat Hunting
+    group: controls
+    assessment-requirements:
+      - id: 03.11.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.03E
+    title: Predictive Cyber Analytics
+    objective: Predictive Cyber Analytics
+    group: controls
+    assessment-requirements:
+      - id: 03.11.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.08E
+    title: Dynamic Threat Awareness
+    objective: Dynamic Threat Awareness
+    group: controls
+    assessment-requirements:
+      - id: 03.11.08E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.09E
+    title: Indicators of Compromise
+    objective: Indicators of Compromise
+    group: controls
+    assessment-requirements:
+      - id: kernel_module_dccp_disabled
+        state: Active
+        text: Rule 'kernel_module_dccp_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_rds_disabled
+        state: Active
+        text: Rule 'kernel_module_rds_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_sctp_disabled
+        state: Active
+        text: Rule 'kernel_module_sctp_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_tipc_disabled
+        state: Active
+        text: Rule 'kernel_module_tipc_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_avahi-daemon_disabled
+        state: Active
+        text: Rule 'service_avahi-daemon_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.10E
+    title: Criticality Analysis
+    objective: Criticality Analysis
+    group: controls
+    assessment-requirements:
+      - id: 03.11.10E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.11E
+    title: Discoverable Information
+    objective: Discoverable Information
+    group: controls
+    assessment-requirements:
+      - id: 03.11.11E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.12E
+    title: Automated Means for Sharing Threat Intelligence
+    objective: Automated Means for Sharing Threat Intelligence
+    group: controls
+    assessment-requirements:
+      - id: 03.11.12E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.01E
+    title: Penetration Testing
+    objective: Penetration Testing
+    group: controls
+    assessment-requirements:
+      - id: 03.12.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.02E
+    title: Independent Assessors
+    objective: Independent Assessors
+    group: controls
+    assessment-requirements:
+      - id: 03.12.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.03E
+    title: Risk Monitoring
+    objective: Risk Monitoring
+    group: controls
+    assessment-requirements:
+      - id: 03.12.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.04E
+    title: Internal System Connections
+    objective: Internal System Connections
+    group: controls
+    assessment-requirements:
+      - id: firewalld_loopback_traffic_restricted
+        state: Active
+        text: Rule 'firewalld_loopback_traffic_restricted' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: firewalld_loopback_traffic_trusted
+        state: Active
+        text: Rule 'firewalld_loopback_traffic_trusted' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_firewalld_installed
+        state: Active
+        text: Rule 'package_firewalld_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_nftables_installed
+        state: Active
+        text: Rule 'package_nftables_installed' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.13.01E
+    title: Heterogeneity
+    objective: Heterogeneity
+    group: controls
+    assessment-requirements:
+      - id: 03.13.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.02E
+    title: Randomness
+    objective: Randomness
+    group: controls
+    assessment-requirements:
+      - id: 03.13.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.03E
+    title: Concealment and Misdirection
+    objective: Concealment and Misdirection
+    group: controls
+    assessment-requirements:
+      - id: 03.13.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.04E
+    title: Isolation of System Components
+    objective: Isolation of System Components
+    group: controls
+    assessment-requirements:
+      - id: service_firewalld_enabled
+        state: Active
+        text: Rule 'service_firewalld_enabled' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.05E
+    title: Change Processing and Storage Locations
+    objective: Change Processing and Storage Locations
+    group: controls
+    assessment-requirements:
+      - id: 03.13.05E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.06E
+    title: Platform-Independent Applications
+    objective: Platform-Independent Applications
+    group: controls
+    assessment-requirements:
+      - id: 03.13.06E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.07E
+    title: Virtualization Techniques
+    objective: Virtualization Techniques
+    group: controls
+    assessment-requirements:
+      - id: 03.13.07E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.08E
+    title: Decoys
+    objective: Decoys
+    group: controls
+    assessment-requirements:
+      - id: 03.13.08E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.09E
+    title: Isolation of Security Tool, Mechanism, and Support Component
+    objective: Isolation of Security Tool, Mechanism, and Support Component
+    group: controls
+    assessment-requirements:
+      - id: 03.13.09E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_firewalld_installed (declared by 03.12.04E); service_firewalld_enabled (declared by 03.13.04E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.10E
+    title: Separate Subnetworks
+    objective: Separate Subnetworks
+    group: controls
+    assessment-requirements:
+      - id: 03.13.10E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_firewalld_installed (declared by 03.12.04E); service_firewalld_enabled (declared by 03.13.04E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.11E
+    title: Thin Nodes
+    objective: Thin Nodes
+    group: controls
+    assessment-requirements:
+      - id: 03.13.11E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.12E
+    title: Denial-of-Service Protection
+    objective: Denial-of-Service Protection
+    group: controls
+    assessment-requirements:
+      - id: sysctl_net_ipv4_tcp_syncookies
+        state: Active
+        text: Rule 'sysctl_net_ipv4_tcp_syncookies' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.13.13E
+    title: Port and Input/Output Device Access
+    objective: Port and Input/Output Device Access
+    group: controls
+    assessment-requirements:
+      - id: 03.13.13E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.14E
+    title: Detonation Chambers
+    objective: Detonation Chambers
+    group: controls
+    assessment-requirements:
+      - id: 03.13.14E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.15E
+    title: Separate Subnets to Isolate System Components and Functions
+    objective: Separate Subnets to Isolate System Components and Functions
+    group: controls
+    assessment-requirements:
+      - id: 03.13.15E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_firewalld_installed (declared by 03.12.04E); service_firewalld_enabled (declared by 03.13.04E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.16E
+    title: System Partitioning
+    objective: System Partitioning
+    group: controls
+    assessment-requirements:
+      - id: 03.13.16E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.01E
+    title: Software, Firmware, and Information Integrity
+    objective: Software, Firmware, and Information Integrity
+    group: controls
+    assessment-requirements:
+      - id: 03.14.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.04E
+    title: Refresh from Trusted Sources
+    objective: Refresh from Trusted Sources
+    group: controls
+    assessment-requirements:
+      - id: 03.14.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.05E
+    title: Non-Persistent Information
+    objective: Non-Persistent Information
+    group: controls
+    assessment-requirements:
+      - id: 03.14.05E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.08E
+    title: Integrity Checks
+    objective: Integrity Checks
+    group: controls
+    assessment-requirements:
+      - id: 03.14.08E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.09E
+    title: Cryptographic Protection
+    objective: Cryptographic Protection
+    group: controls
+    assessment-requirements:
+      - id: 03.14.09E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.10E
+    title: Protection of Boot Firmware
+    objective: Protection of Boot Firmware
+    group: controls
+    assessment-requirements:
+      - id: 03.14.10E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.11E
+    title: Integration of Detection and Response
+    objective: Integration of Detection and Response
+    group: controls
+    assessment-requirements:
+      - id: 03.14.11E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.12E
+    title: Information Input Validation
+    objective: Information Input Validation
+    group: controls
+    assessment-requirements:
+      - id: 03.14.12E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.13E
+    title: Error Handling
+    objective: Error Handling
+    group: controls
+    assessment-requirements:
+      - id: 03.14.13E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.14E
+    title: Memory Protection
+    objective: Memory Protection
+    group: controls
+    assessment-requirements:
+      - id: 03.14.14E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): sysctl_kernel_randomize_va_space (declared by 03.04.02E).'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.14.15E
+    title: Non-Persistent System Components and Services
+    objective: Non-Persistent System Components and Services
+    group: controls
+    assessment-requirements:
+      - id: 03.14.15E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.16E
+    title: Tainting
+    objective: Tainting
+    group: controls
+    assessment-requirements:
+      - id: 03.14.16E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.17E
+    title: System-Generated Alerts
+    objective: System-Generated Alerts
+    group: controls
+    assessment-requirements:
+      - id: 03.14.17E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): kernel_module_dccp_disabled (declared by 03.11.09E); kernel_module_rds_disabled (declared by 03.11.09E); kernel_module_sctp_disabled (declared by 03.11.09E); kernel_module_tipc_disabled (declared by 03.11.09E); service_avahi-daemon_disabled (declared by 03.11.09E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.18E
+    title: Automated Organization-Generated Alerts
+    objective: Automated Organization-Generated Alerts
+    group: controls
+    assessment-requirements:
+      - id: 03.14.18E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): kernel_module_dccp_disabled (declared by 03.11.09E); kernel_module_rds_disabled (declared by 03.11.09E); kernel_module_sctp_disabled (declared by 03.11.09E); kernel_module_tipc_disabled (declared by 03.11.09E); service_avahi-daemon_disabled (declared by 03.11.09E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.19E
+    title: Wireless Intrusion Detection
+    objective: Wireless Intrusion Detection
+    group: controls
+    assessment-requirements:
+      - id: 03.14.19E-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): kernel_module_dccp_disabled (declared by 03.11.09E); kernel_module_rds_disabled (declared by 03.11.09E); kernel_module_sctp_disabled (declared by 03.11.09E); kernel_module_tipc_disabled (declared by 03.11.09E); service_avahi-daemon_disabled (declared by 03.11.09E).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.15.01E
+    title: Security Architecture
+    objective: Security Architecture
+    group: controls
+    assessment-requirements:
+      - id: 03.15.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.15.02E
+    title: Defense In Depth
+    objective: Defense In Depth
+    group: controls
+    assessment-requirements:
+      - id: 03.15.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.15.03E
+    title: Supplier Diversity
+    objective: Supplier Diversity
+    group: controls
+    assessment-requirements:
+      - id: 03.15.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.16.01E
+    title: Specialization
+    objective: Specialization
+    group: controls
+    assessment-requirements:
+      - id: 03.16.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.01E
+    title: Notification Agreements
+    objective: Notification Agreements
+    group: controls
+    assessment-requirements:
+      - id: 03.17.01E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.02E
+    title: Inspection of Systems or Components
+    objective: Inspection of Systems or Components
+    group: controls
+    assessment-requirements:
+      - id: 03.17.02E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.03E
+    title: Component Authenticity
+    objective: Component Authenticity
+    group: controls
+    assessment-requirements:
+      - id: 03.17.03E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.04E
+    title: Provenance
+    objective: Provenance
+    group: controls
+    assessment-requirements:
+      - id: 03.17.04E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.05E
+    title: Supply Chain Integrity - Pedigree
+    objective: Supply Chain Integrity - Pedigree
+    group: controls
+    assessment-requirements:
+      - id: 03.17.05E-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.01
+    title: Account Management
+    objective: Account Management
+    group: controls
+    assessment-requirements:
+      - id: accounts_tmout
+        state: Active
+        text: Rule 'accounts_tmout' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_invalid_shell_accounts_unlocked
+        state: Active
+        text: Rule 'no_invalid_shell_accounts_unlocked' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_password_auth_for_systemaccounts
+        state: Active
+        text: Rule 'no_password_auth_for_systemaccounts' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_shelllogin_for_systemaccounts
+        state: Active
+        text: Rule 'no_shelllogin_for_systemaccounts' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: inactivity_timeout_value
+        state: Active
+        text: Variable 'inactivity_timeout_value' is set to '15_minutes'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_tmout
+        state: Active
+        text: Variable 'var_accounts_tmout' is set to '15_min'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.02
+    title: Access Enforcement
+    objective: Access Enforcement
+    group: controls
+    assessment-requirements:
+      - id: 03.01.02-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.03
+    title: Information Flow Enforcement
+    objective: Information Flow Enforcement
+    group: controls
+    assessment-requirements:
+      - id: 03.01.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.04
+    title: Separation of Duties
+    objective: Separation of Duties
+    group: controls
+    assessment-requirements:
+      - id: 03.01.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.05
+    title: Least Privilege
+    objective: Least Privilege
+    group: controls
+    assessment-requirements:
+      - id: sshd_disable_root_login
+        state: Active
+        text: Rule 'sshd_disable_root_login' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sudo_add_use_pty
+        state: Active
+        text: Rule 'sudo_add_use_pty' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sudo_remove_no_authenticate
+        state: Active
+        text: Rule 'sudo_remove_no_authenticate' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sudo_remove_nopasswd
+        state: Active
+        text: Rule 'sudo_remove_nopasswd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_group_ownership_var_log_audit
+        state: Active
+        text: Rule 'file_group_ownership_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_var_log_audit
+        state: Active
+        text: Rule 'file_permissions_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.06
+    title: Least Privilege - Privileged Accounts
+    objective: Least Privilege - Privileged Accounts
+    group: controls
+    assessment-requirements:
+      - id: package_sudo_installed
+        state: Active
+        text: Rule 'package_sudo_installed' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.07
+    title: Least Privilege - Privileged Functions
+    objective: Least Privilege - Privileged Functions
+    group: controls
+    assessment-requirements:
+      - id: 03.01.07-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): sshd_disable_root_login (declared by 03.01.05); sudo_add_use_pty (declared by 03.01.05); sudo_remove_no_authenticate (declared by 03.01.05); sudo_remove_nopasswd (declared by 03.01.05).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.08
+    title: Unsuccessful Logon Attempts
+    objective: Unsuccessful Logon Attempts
+    group: controls
+    assessment-requirements:
+      - id: account_password_pam_faillock_password_auth
+        state: Active
+        text: Rule 'account_password_pam_faillock_password_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: account_password_pam_faillock_system_auth
+        state: Active
+        text: Rule 'account_password_pam_faillock_system_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_deny' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_passwords_pam_faillock_even_deny_root_or_root_unlock_time
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_even_deny_root_or_root_unlock_time' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_unlock_time' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_deny' is set to '5'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_passwords_pam_faillock_dir
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_dir' is set to 'run'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_passwords_pam_faillock_root_unlock_time
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_root_unlock_time' is set to '60'
+        applicability:
+          - rhel9-default
+      - id: var_accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_unlock_time' is set to '900'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.09
+    title: System Use Notification
+    objective: System Use Notification
+    group: controls
+    assessment-requirements:
+      - id: dconf_gnome_banner_enabled
+        state: Active
+        text: Rule 'dconf_gnome_banner_enabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_login_banner_text
+        state: Active
+        text: Rule 'dconf_gnome_login_banner_text' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.10
+    title: Device Lock
+    objective: Device Lock
+    group: controls
+    assessment-requirements:
+      - id: dconf_gnome_screensaver_idle_delay
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_idle_delay' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_screensaver_lock_delay
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_lock_delay' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_screensaver_user_locks
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_user_locks' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: dconf_gnome_session_idle_user_locks
+        state: Active
+        text: Rule 'dconf_gnome_session_idle_user_locks' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_screensaver_lock_delay
+        state: Active
+        text: Variable 'var_screensaver_lock_delay' is set to '5_seconds'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.11
+    title: Session Termination
+    objective: Session Termination
+    group: controls
+    assessment-requirements:
+      - id: 03.01.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.12
+    title: Remote Access
+    objective: Remote Access
+    group: controls
+    assessment-requirements:
+      - id: 03.01.12-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.16
+    title: Wireless Access
+    objective: Wireless Access
+    group: controls
+    assessment-requirements:
+      - id: wireless_disable_interfaces
+        state: Active
+        text: Rule 'wireless_disable_interfaces' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.01.18
+    title: Access Control for Mobile Devices
+    objective: Access Control for Mobile Devices
+    group: controls
+    assessment-requirements:
+      - id: 03.01.18-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.20
+    title: Use of External Systems
+    objective: Use of External Systems
+    group: controls
+    assessment-requirements:
+      - id: 03.01.20-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.01.22
+    title: Publicly Accessible Content
+    objective: Publicly Accessible Content
+    group: controls
+    assessment-requirements:
+      - id: 03.01.22-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.01
+    title: Literacy Training and Awareness
+    objective: Literacy Training and Awareness
+    group: controls
+    assessment-requirements:
+      - id: 03.02.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.02.02
+    title: Role-Based Training
+    objective: Role-Based Training
+    group: controls
+    assessment-requirements:
+      - id: 03.02.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.01
+    title: Event Logging
+    objective: Event Logging
+    group: controls
+    assessment-requirements:
+      - id: aide_build_database
+        state: Active
+        text: Rule 'aide_build_database' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: aide_periodic_cron_checking
+        state: Active
+        text: Rule 'aide_periodic_cron_checking' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_execution_chacl
+        state: Active
+        text: Rule 'audit_rules_execution_chacl' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_execution_chcon
+        state: Active
+        text: Rule 'audit_rules_execution_chcon' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_execution_setfacl
+        state: Active
+        text: Rule 'audit_rules_execution_setfacl' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_privileged_commands_usermod
+        state: Active
+        text: Rule 'audit_rules_privileged_commands_usermod' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: auditd_data_retention_action_mail_acct
+        state: Active
+        text: Rule 'auditd_data_retention_action_mail_acct' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: auditd_data_retention_admin_space_left_action
+        state: Active
+        text: Rule 'auditd_data_retention_admin_space_left_action' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: auditd_data_retention_space_left_action
+        state: Active
+        text: Rule 'auditd_data_retention_space_left_action' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: ensure_journald_and_rsyslog_not_active_together
+        state: Active
+        text: Rule 'ensure_journald_and_rsyslog_not_active_together' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: grub2_audit_backlog_limit_argument
+        state: Active
+        text: Rule 'grub2_audit_backlog_limit_argument' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_aide_installed
+        state: Active
+        text: Rule 'package_aide_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_audit-libs_installed
+        state: Active
+        text: Rule 'package_audit-libs_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_audit_installed
+        state: Active
+        text: Rule 'package_audit_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_systemd-journal-remote_installed
+        state: Active
+        text: Rule 'package_systemd-journal-remote_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_auditd_enabled
+        state: Active
+        text: Rule 'service_auditd_enabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_systemd-journald_enabled
+        state: Active
+        text: Rule 'service_systemd-journald_enabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: socket_systemd-journal-remote_disabled
+        state: Active
+        text: Rule 'socket_systemd-journal-remote_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_audit_backlog_limit
+        state: Active
+        text: Variable 'var_audit_backlog_limit' is set to '8192'
+        applicability:
+          - rhel9-default
+      - id: var_auditd_action_mail_acct
+        state: Active
+        text: Variable 'var_auditd_action_mail_acct' is set to 'root'
+        applicability:
+          - rhel9-default
+      - id: var_auditd_admin_space_left_action
+        state: Active
+        text: Variable 'var_auditd_admin_space_left_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-default
+      - id: var_auditd_space_left_action
+        state: Active
+        text: Variable 'var_auditd_space_left_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.03.02
+    title: Audit Record Content
+    objective: Audit Record Content
+    group: controls
+    assessment-requirements:
+      - id: audit_rules_dac_modification_chmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chmod' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_chown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chown' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fchmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmod' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fchmodat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmodat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchown' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fchownat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchownat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fremovexattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_fsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fsetxattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_lchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lchown' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_lremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lremovexattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_lsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lsetxattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_removexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_removexattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_dac_modification_setxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_setxattr' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_kernel_module_loading_create
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_create' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_kernel_module_loading_delete
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_delete' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_kernel_module_loading_finit
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_finit' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_kernel_module_loading_init
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_init' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_kernel_module_loading_query
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_query' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_login_events_faillock
+        state: Active
+        text: Rule 'audit_rules_login_events_faillock' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_login_events_lastlog
+        state: Active
+        text: Rule 'audit_rules_login_events_lastlog' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_mac_modification
+        state: Active
+        text: Rule 'audit_rules_mac_modification' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_mac_modification_usr_share
+        state: Active
+        text: Rule 'audit_rules_mac_modification_usr_share' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_networkconfig_modification
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_networkconfig_modification_hostname_file
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_hostname_file' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_networkconfig_modification_network_scripts
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_network_scripts' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_networkconfig_modification_networkmanager
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_networkmanager' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_privileged_commands
+        state: Active
+        text: Rule 'audit_rules_privileged_commands' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_privileged_commands_kmod
+        state: Active
+        text: Rule 'audit_rules_privileged_commands_kmod' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_session_events_btmp
+        state: Active
+        text: Rule 'audit_rules_session_events_btmp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_session_events_utmp
+        state: Active
+        text: Rule 'audit_rules_session_events_utmp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_session_events_wtmp
+        state: Active
+        text: Rule 'audit_rules_session_events_wtmp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_suid_auid_privilege_function
+        state: Active
+        text: Rule 'audit_rules_suid_auid_privilege_function' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_sysadmin_actions
+        state: Active
+        text: Rule 'audit_rules_sysadmin_actions' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_time_adjtimex
+        state: Active
+        text: Rule 'audit_rules_time_adjtimex' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_time_clock_settime
+        state: Active
+        text: Rule 'audit_rules_time_clock_settime' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_time_settimeofday
+        state: Active
+        text: Rule 'audit_rules_time_settimeofday' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_time_watch_localtime
+        state: Active
+        text: Rule 'audit_rules_time_watch_localtime' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_unsuccessful_file_modification_creat
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_creat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_unsuccessful_file_modification_ftruncate
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_ftruncate' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_unsuccessful_file_modification_open
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_open' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_unsuccessful_file_modification_openat
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_openat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_unsuccessful_file_modification_truncate
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_truncate' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_group
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_group' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_gshadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_gshadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_nsswitch_conf
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_nsswitch_conf' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_opasswd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_opasswd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_pam_conf
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_pam_conf' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_pamd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_pamd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_passwd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_passwd' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_usergroup_modification_shadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_shadow' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: chronyd_specify_remote_server
+        state: Active
+        text: Rule 'chronyd_specify_remote_server' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: directory_permissions_var_log_audit
+        state: Active
+        text: Rule 'directory_permissions_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_groupownership_audit_binaries
+        state: Active
+        text: Rule 'file_groupownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_ownership_var_log_audit_stig
+        state: Active
+        text: Rule 'file_ownership_var_log_audit_stig' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_audit_binaries
+        state: Active
+        text: Rule 'file_permissions_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: journald_storage
+        state: Active
+        text: Rule 'journald_storage' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_chrony_installed
+        state: Active
+        text: Rule 'package_chrony_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_loglevel_verbose
+        state: Active
+        text: Rule 'sshd_set_loglevel_verbose' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_max_auth_tries
+        state: Active
+        text: Rule 'sshd_set_max_auth_tries' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sudo_custom_logfile
+        state: Active
+        text: Rule 'sudo_custom_logfile' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_max_auth_tries_value
+        state: Active
+        text: Variable 'sshd_max_auth_tries_value' is set to '4'
+        applicability:
+          - rhel9-default
+      - id: var_multiple_time_servers
+        state: Active
+        text: Variable 'var_multiple_time_servers' is set to 'rhel'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.03.03
+    title: Audit Record Generation
+    objective: Audit Record Generation
+    group: controls
+    assessment-requirements:
+      - id: audit_rules_file_deletion_events_rename
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_rename' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_file_deletion_events_renameat
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_renameat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_file_deletion_events_unlink
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_unlink' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_rules_file_deletion_events_unlinkat
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_unlinkat' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: audit_sudo_log_events
+        state: Active
+        text: Rule 'audit_sudo_log_events' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permissions_audit_configuration
+        state: Active
+        text: Rule 'file_permissions_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: grub2_audit_argument
+        state: Active
+        text: Rule 'grub2_audit_argument' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.03.04
+    title: Response to Audit Logging Process Failures
+    objective: Response to Audit Logging Process Failures
+    group: controls
+    assessment-requirements:
+      - id: 03.03.04-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.03.05
+    title: Audit Record Review, Analysis, and Reporting
+    objective: Audit Record Review, Analysis, and Reporting
+    group: controls
+    assessment-requirements:
+      - id: 03.03.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.06
+    title: Audit Record Reduction and Report Generation
+    objective: Audit Record Reduction and Report Generation
+    group: controls
+    assessment-requirements:
+      - id: 03.03.06-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.03.07
+    title: Time Stamps
+    objective: Time Stamps
+    group: controls
+    assessment-requirements:
+      - id: auditd_data_retention_max_log_file
+        state: Active
+        text: Rule 'auditd_data_retention_max_log_file' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: auditd_data_retention_max_log_file_action
+        state: Active
+        text: Rule 'auditd_data_retention_max_log_file_action' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_auditd_max_log_file
+        state: Active
+        text: Variable 'var_auditd_max_log_file' is set to '6'
+        applicability:
+          - rhel9-default
+      - id: var_auditd_max_log_file_action
+        state: Active
+        text: Variable 'var_auditd_max_log_file_action' is set to 'keep_logs'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.03.08
+    title: Protection of Audit Information
+    objective: Protection of Audit Information
+    group: controls
+    assessment-requirements:
+      - id: 03.03.08-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): audit_rules_immutable (declared by 03.01.02); file_groupownership_audit_configuration (declared by 03.01.05); file_ownership_audit_binaries (declared by 03.01.05); file_ownership_audit_configuration (declared by 03.01.05); file_group_ownership_var_log_audit (declared by 03.01.05); file_permissions_var_log_audit (declared by 03.01.05).'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.04.01
+    title: Baseline Configuration
+    objective: Baseline Configuration
+    group: controls
+    assessment-requirements:
+      - id: 03.04.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.02
+    title: Configuration Settings
+    objective: Configuration Settings
+    group: controls
+    assessment-requirements:
+      - id: 03.04.02-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.04.03
+    title: Configuration Change Control
+    objective: Configuration Change Control
+    group: controls
+    assessment-requirements:
+      - id: 03.04.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.04
+    title: Impact Analyses
+    objective: Impact Analyses
+    group: controls
+    assessment-requirements:
+      - id: 03.04.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.05
+    title: Access Restrictions for Change
+    objective: Access Restrictions for Change
+    group: controls
+    assessment-requirements:
+      - id: 03.04.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.06
+    title: Least Functionality
+    objective: Least Functionality
+    group: controls
+    assessment-requirements:
+      - id: dconf_gnome_disable_autorun
+        state: Active
+        text: Rule 'dconf_gnome_disable_autorun' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: gnome_gdm_disable_xdmcp
+        state: Active
+        text: Rule 'gnome_gdm_disable_xdmcp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: has_nonlocal_mta
+        state: Active
+        text: Rule 'has_nonlocal_mta' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_cramfs_disabled
+        state: Active
+        text: Rule 'kernel_module_cramfs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_freevxfs_disabled
+        state: Active
+        text: Rule 'kernel_module_freevxfs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_hfs_disabled
+        state: Active
+        text: Rule 'kernel_module_hfs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_hfsplus_disabled
+        state: Active
+        text: Rule 'kernel_module_hfsplus_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_jffs2_disabled
+        state: Active
+        text: Rule 'kernel_module_jffs2_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_squashfs_disabled
+        state: Active
+        text: Rule 'kernel_module_squashfs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: kernel_module_udf_disabled
+        state: Active
+        text: Rule 'kernel_module_udf_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: mount_option_tmp_nodev
+        state: Active
+        text: Rule 'mount_option_tmp_nodev' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_bind_removed
+        state: Active
+        text: Rule 'package_bind_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_cyrus-imapd_removed
+        state: Active
+        text: Rule 'package_cyrus-imapd_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_dhcp_removed
+        state: Active
+        text: Rule 'package_dhcp_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_dovecot_removed
+        state: Active
+        text: Rule 'package_dovecot_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_ftp_removed
+        state: Active
+        text: Rule 'package_ftp_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_gdm_removed
+        state: Active
+        text: Rule 'package_gdm_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_httpd_removed
+        state: Active
+        text: Rule 'package_httpd_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_net-snmp_removed
+        state: Active
+        text: Rule 'package_net-snmp_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_nginx_removed
+        state: Active
+        text: Rule 'package_nginx_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_openldap-clients_removed
+        state: Active
+        text: Rule 'package_openldap-clients_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_telnet-server_removed
+        state: Active
+        text: Rule 'package_telnet-server_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_telnet_removed
+        state: Active
+        text: Rule 'package_telnet_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_tftp-server_removed
+        state: Active
+        text: Rule 'package_tftp-server_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_tftp_removed
+        state: Active
+        text: Rule 'package_tftp_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_vsftpd_removed
+        state: Active
+        text: Rule 'package_vsftpd_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_xorg-x11-server-common_removed
+        state: Active
+        text: Rule 'package_xorg-x11-server-common_removed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_dev_shm
+        state: Active
+        text: Rule 'partition_for_dev_shm' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_home
+        state: Active
+        text: Rule 'partition_for_home' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_var
+        state: Active
+        text: Rule 'partition_for_var' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_var_log_audit
+        state: Active
+        text: Rule 'partition_for_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: partition_for_var_tmp
+        state: Active
+        text: Rule 'partition_for_var_tmp' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: postfix_network_listening_disabled
+        state: Active
+        text: Rule 'postfix_network_listening_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_bluetooth_disabled
+        state: Active
+        text: Rule 'service_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_cups_disabled
+        state: Active
+        text: Rule 'service_cups_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_dnsmasq_disabled
+        state: Active
+        text: Rule 'service_dnsmasq_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_nftables_disabled
+        state: Active
+        text: Rule 'service_nftables_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_disable_forwarding
+        state: Active
+        text: Rule 'sshd_disable_forwarding' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: xwindows_runlevel_target
+        state: Active
+        text: Rule 'xwindows_runlevel_target' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_postfix_inet_interfaces
+        state: Active
+        text: Variable 'var_postfix_inet_interfaces' is set to 'loopback-only'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.04.08
+    title: Authorized Software - Allow by Exception
+    objective: Authorized Software - Allow by Exception
+    group: controls
+    assessment-requirements:
+      - id: 03.04.08-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): dconf_gnome_disable_autorun (declared by 03.04.06); file_ownership_var_log_audit_stig (declared by 03.03.02); gnome_gdm_disable_xdmcp (declared by 03.04.06); has_nonlocal_mta (declared by 03.04.06); kernel_module_cramfs_disabled (declared by 03.04.06); kernel_module_dccp_disabled (declared by 03.04.06); kernel_module_freevxfs_disabled (declared by 03.04.06); kernel_module_hfs_disabled (declared by 03.04.06); kernel_module_hfsplus_disabled (declared by 03.04.06); kernel_module_jffs2_disabled (declared by 03.04.06); kernel_module_rds_disabled (declared by 03.04.06); kernel_module_sctp_disabled (declared by 03.04.06); and 40 more.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.10
+    title: System Component Inventory
+    objective: System Component Inventory
+    group: controls
+    assessment-requirements:
+      - id: 03.04.10-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.11
+    title: Information Location
+    objective: Information Location
+    group: controls
+    assessment-requirements:
+      - id: 03.04.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.04.12
+    title: System and Component Configuration for High-Risk Areas
+    objective: System and Component Configuration for High-Risk Areas
+    group: controls
+    assessment-requirements:
+      - id: 03.04.12-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.01
+    title: User Identification and Authentication
+    objective: User Identification and Authentication
+    group: controls
+    assessment-requirements:
+      - id: account_unique_id
+        state: Active
+        text: Rule 'account_unique_id' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sudo_require_reauthentication
+        state: Active
+        text: Rule 'sudo_require_reauthentication' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_sudo_timestamp_timeout
+        state: Active
+        text: Variable 'var_sudo_timestamp_timeout' is set to '15_minutes'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.05.02
+    title: Device Identification and Authentication
+    objective: Device Identification and Authentication
+    group: controls
+    assessment-requirements:
+      - id: 03.05.02-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.05.03
+    title: Multi-Factor Authentication
+    objective: Multi-Factor Authentication
+    group: controls
+    assessment-requirements:
+      - id: 03.05.03-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): account_unique_id (declared by 03.05.01).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.04
+    title: Replay-Resistant Authentication
+    objective: Replay-Resistant Authentication
+    group: controls
+    assessment-requirements:
+      - id: 03.05.04-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): account_unique_id (declared by 03.05.01).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.05
+    title: Identifier Management
+    objective: Identifier Management
+    group: controls
+    assessment-requirements:
+      - id: account_disable_post_pw_expiration
+        state: Active
+        text: Rule 'account_disable_post_pw_expiration' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_set_post_pw_existing
+        state: Active
+        text: Rule 'accounts_set_post_pw_existing' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_account_disable_post_pw_expiration
+        state: Active
+        text: Variable 'var_account_disable_post_pw_expiration' is set to '45'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.05.07
+    title: Password Management
+    objective: Password Management
+    group: controls
+    assessment-requirements:
+      - id: accounts_password_pam_pwhistory_remember_password_auth
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_remember_password_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_pwhistory_remember_system_auth
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_remember_system_auth' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_pam_unix_no_remember
+        state: Active
+        text: Rule 'accounts_password_pam_unix_no_remember' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_remember
+        state: Active
+        text: Variable 'var_password_pam_remember' is set to '24'
+        applicability:
+          - rhel9-default
+      - id: var_password_pam_remember_control_flag
+        state: Active
+        text: Variable 'var_password_pam_remember_control_flag' is set to 'requisite_or_required'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.05.11
+    title: Authentication Feedback
+    objective: Authentication Feedback
+    group: controls
+    assessment-requirements:
+      - id: 03.05.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.05.12
+    title: Authenticator Management
+    objective: Authenticator Management
+    group: controls
+    assessment-requirements:
+      - id: 03.05.12-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_minimum_age_login_defs (declared by 03.05.07); accounts_password_all_shadowed (declared by 03.05.07); accounts_password_last_change_is_in_past (declared by 03.05.07); accounts_password_pam_dictcheck (declared by 03.05.07); accounts_password_pam_difok (declared by 03.05.07); accounts_password_pam_enforce_root (declared by 03.05.07); accounts_password_pam_maxrepeat (declared by 03.05.07); accounts_password_pam_maxsequence (declared by 03.05.07); accounts_password_pam_minclass (declared by 03.05.07); accounts_password_pam_minlen (declared by 03.05.07); accounts_password_pam_pwhistory_enforce_for_root (declared by 03.05.07); accounts_password_set_min_life_existing (declared by 03.05.07); and 8 more.'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.06.01
+    title: Incident Handling
+    objective: Incident Handling
+    group: controls
+    assessment-requirements:
+      - id: 03.06.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.02
+    title: Incident Monitoring, Reporting, and Response Assistance
+    objective: Incident Monitoring, Reporting, and Response Assistance
+    group: controls
+    assessment-requirements:
+      - id: 03.06.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.03
+    title: Incident Response Testing
+    objective: Incident Response Testing
+    group: controls
+    assessment-requirements:
+      - id: 03.06.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.04
+    title: Incident Response Training
+    objective: Incident Response Training
+    group: controls
+    assessment-requirements:
+      - id: 03.06.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.06.05
+    title: Incident Response Plan
+    objective: Incident Response Plan
+    group: controls
+    assessment-requirements:
+      - id: 03.06.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.07.04
+    title: Maintenance Tools
+    objective: Maintenance Tools
+    group: controls
+    assessment-requirements:
+      - id: 03.07.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.07.05
+    title: Nonlocal Maintenance
+    objective: Nonlocal Maintenance
+    group: controls
+    assessment-requirements:
+      - id: 03.07.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.07.06
+    title: Maintenance Personnel
+    objective: Maintenance Personnel
+    group: controls
+    assessment-requirements:
+      - id: 03.07.06-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.01
+    title: Media Storage
+    objective: Media Storage
+    group: controls
+    assessment-requirements:
+      - id: 03.08.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.02
+    title: Media Access
+    objective: Media Access
+    group: controls
+    assessment-requirements:
+      - id: 03.08.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.03
+    title: Media Sanitization
+    objective: Media Sanitization
+    group: controls
+    assessment-requirements:
+      - id: 03.08.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.04
+    title: Media Marking
+    objective: Media Marking
+    group: controls
+    assessment-requirements:
+      - id: 03.08.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.05
+    title: Media Transport
+    objective: Media Transport
+    group: controls
+    assessment-requirements:
+      - id: 03.08.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.07
+    title: Media Use
+    objective: Media Use
+    group: controls
+    assessment-requirements:
+      - id: 03.08.07-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.08.09
+    title: System Backup - Cryptographic Protection
+    objective: System Backup - Cryptographic Protection
+    group: controls
+    assessment-requirements:
+      - id: 03.08.09-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.09.01
+    title: Personnel Screening
+    objective: Personnel Screening
+    group: controls
+    assessment-requirements:
+      - id: 03.09.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.09.02
+    title: Personnel Termination and Transfer
+    objective: Personnel Termination and Transfer
+    group: controls
+    assessment-requirements:
+      - id: 03.09.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.01
+    title: Physical Access Authorizations
+    objective: Physical Access Authorizations
+    group: controls
+    assessment-requirements:
+      - id: 03.10.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.02
+    title: Monitoring Physical Access
+    objective: Monitoring Physical Access
+    group: controls
+    assessment-requirements:
+      - id: 03.10.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.06
+    title: Alternate Work Site
+    objective: Alternate Work Site
+    group: controls
+    assessment-requirements:
+      - id: 03.10.06-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.07
+    title: Physical Access Control
+    objective: Physical Access Control
+    group: controls
+    assessment-requirements:
+      - id: 03.10.07-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.10.08
+    title: Access Control for Transmission
+    objective: Access Control for Transmission
+    group: controls
+    assessment-requirements:
+      - id: 03.10.08-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.01
+    title: Risk Assessment
+    objective: Risk Assessment
+    group: controls
+    assessment-requirements:
+      - id: 03.11.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.02
+    title: Vulnerability Monitoring and Scanning
+    objective: Vulnerability Monitoring and Scanning
+    group: controls
+    assessment-requirements:
+      - id: 03.11.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.11.04
+    title: Risk Response
+    objective: Risk Response
+    group: controls
+    assessment-requirements:
+      - id: 03.11.04-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.01
+    title: Security Assessment
+    objective: Security Assessment
+    group: controls
+    assessment-requirements:
+      - id: 03.12.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.02
+    title: Plan of Action and Milestones
+    objective: Plan of Action and Milestones
+    group: controls
+    assessment-requirements:
+      - id: 03.12.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.03
+    title: Continuous Monitoring
+    objective: Continuous Monitoring
+    group: controls
+    assessment-requirements:
+      - id: 03.12.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.12.05
+    title: Information Exchange
+    objective: Information Exchange
+    group: controls
+    assessment-requirements:
+      - id: 03.12.05-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.01
+    title: Boundary Protection
+    objective: Boundary Protection
+    group: controls
+    assessment-requirements:
+      - id: 03.13.01-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.13.04
+    title: Information in Shared System Resources
+    objective: Information in Shared System Resources
+    group: controls
+    assessment-requirements:
+      - id: 03.13.04-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): dir_perms_world_writable_sticky_bits (declared by 03.01.02); file_permissions_unauthorized_world_writable (declared by 03.01.02).'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.13.06
+    title: Network Communications - Deny by Default - Allow by Exception
+    objective: Network Communications - Deny by Default - Allow by Exception
+    group: controls
+    assessment-requirements:
+      - id: 03.13.06-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_firewalld_installed (declared by 03.13.01); service_firewalld_enabled (declared by 03.13.01).'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.08
+    title: Transmission and Storage Confidentiality
+    objective: Transmission and Storage Confidentiality
+    group: controls
+    assessment-requirements:
+      - id: 03.13.08-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_custom_crypto_policy_cis (declared by 03.01.12).'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.13.09
+    title: Network Disconnect
+    objective: Network Disconnect
+    group: controls
+    assessment-requirements:
+      - id: 03.13.09-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.10
+    title: Cryptographic Key Establishment and Management
+    objective: Cryptographic Key Establishment and Management
+    group: controls
+    assessment-requirements:
+      - id: 03.13.10-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.11
+    title: Cryptographic Protection
+    objective: Cryptographic Protection
+    group: controls
+    assessment-requirements:
+      - id: 03.13.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.12
+    title: Collaborative Computing Devices and Applications
+    objective: Collaborative Computing Devices and Applications
+    group: controls
+    assessment-requirements:
+      - id: 03.13.12-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.13
+    title: Mobile Code
+    objective: Mobile Code
+    group: controls
+    assessment-requirements:
+      - id: 03.13.13-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.13.15
+    title: Session Authenticity
+    objective: Session Authenticity
+    group: controls
+    assessment-requirements:
+      - id: 03.13.15-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.01
+    title: Flaw Remediation
+    objective: Flaw Remediation
+    group: controls
+    assessment-requirements:
+      - id: ensure_gpgcheck_globally_activated
+        state: Active
+        text: Rule 'ensure_gpgcheck_globally_activated' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: ensure_gpgcheck_never_disabled
+        state: Active
+        text: Rule 'ensure_gpgcheck_never_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: ensure_redhat_gpgkey_installed
+        state: Active
+        text: Rule 'ensure_redhat_gpgkey_installed' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.14.02
+    title: Malicious Code Protection
+    objective: Malicious Code Protection
+    group: controls
+    assessment-requirements:
+      - id: service_autofs_disabled
+        state: Active
+        text: Rule 'service_autofs_disabled' MUST be verified
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.14.03
+    title: Security Alerts, Advisories, and Directives
+    objective: Security Alerts, Advisories, and Directives
+    group: controls
+    assessment-requirements:
+      - id: 03.14.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.14.06
+    title: System Monitoring
+    objective: System Monitoring
+    group: controls
+    assessment-requirements:
+      - id: 03.14.06-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.14.08
+    title: Information Management and Retention
+    objective: Information Management and Retention
+    group: controls
+    assessment-requirements:
+      - id: 03.14.08-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.15.01
+    title: Policy and Procedures
+    objective: Policy and Procedures
+    group: controls
+    assessment-requirements:
+      - id: account_unique_name
+        state: Active
+        text: Rule 'account_unique_name' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_maximum_age_login_defs
+        state: Active
+        text: Rule 'accounts_maximum_age_login_defs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_no_uid_except_zero
+        state: Active
+        text: Rule 'accounts_no_uid_except_zero' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_password_set_max_life_existing
+        state: Active
+        text: Rule 'accounts_password_set_max_life_existing' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_root_gid_zero
+        state: Active
+        text: Rule 'accounts_root_gid_zero' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_root_path_dirs_no_write
+        state: Active
+        text: Rule 'accounts_root_path_dirs_no_write' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_user_dot_group_ownership
+        state: Active
+        text: Rule 'accounts_user_dot_group_ownership' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: accounts_user_dot_user_ownership
+        state: Active
+        text: Rule 'accounts_user_dot_user_ownership' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: file_permission_user_init_files
+        state: Active
+        text: Rule 'file_permission_user_init_files' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: gid_passwd_group_same
+        state: Active
+        text: Rule 'gid_passwd_group_same' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: group_unique_id
+        state: Active
+        text: Rule 'group_unique_id' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: groups_no_zero_gid_except_root
+        state: Active
+        text: Rule 'groups_no_zero_gid_except_root' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_dirs_unowned_by_root
+        state: Active
+        text: Rule 'no_dirs_unowned_by_root' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_forward_files
+        state: Active
+        text: Rule 'no_forward_files' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_netrc_files
+        state: Active
+        text: Rule 'no_netrc_files' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: no_rsh_trust_files
+        state: Active
+        text: Rule 'no_rsh_trust_files' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: package_cron_installed
+        state: Active
+        text: Rule 'package_cron_installed' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: root_path_all_dirs
+        state: Active
+        text: Rule 'root_path_all_dirs' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: root_path_no_dot
+        state: Active
+        text: Rule 'root_path_no_dot' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: service_crond_enabled
+        state: Active
+        text: Rule 'service_crond_enabled' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_disable_empty_passwords
+        state: Active
+        text: Rule 'sshd_disable_empty_passwords' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_disable_rhosts
+        state: Active
+        text: Rule 'sshd_disable_rhosts' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_do_not_permit_user_env
+        state: Active
+        text: Rule 'sshd_do_not_permit_user_env' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_enable_pam
+        state: Active
+        text: Rule 'sshd_enable_pam' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_enable_warning_banner_net
+        state: Active
+        text: Rule 'sshd_enable_warning_banner_net' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_idle_timeout
+        state: Active
+        text: Rule 'sshd_set_idle_timeout' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_keepalive
+        state: Active
+        text: Rule 'sshd_set_keepalive' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_max_sessions
+        state: Active
+        text: Rule 'sshd_set_max_sessions' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_set_maxstartups
+        state: Active
+        text: Rule 'sshd_set_maxstartups' MUST be verified
+        applicability:
+          - rhel9-default
+      - id: sshd_idle_timeout_value
+        state: Active
+        text: Variable 'sshd_idle_timeout_value' is set to '5_minutes'
+        applicability:
+          - rhel9-default
+      - id: sysctl_net_ipv4_tcp_syncookies_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_tcp_syncookies_value' is set to 'enabled'
+        applicability:
+          - rhel9-default
+      - id: var_sshd_max_sessions
+        state: Active
+        text: Variable 'var_sshd_max_sessions' is set to '10'
+        applicability:
+          - rhel9-default
+      - id: var_sshd_set_keepalive
+        state: Active
+        text: Variable 'var_sshd_set_keepalive' is set to '1'
+        applicability:
+          - rhel9-default
+      - id: var_sshd_set_maxstartups
+        state: Active
+        text: Variable 'var_sshd_set_maxstartups' is set to '10:30:60'
+        applicability:
+          - rhel9-default
+      - id: var_user_initialization_files_regex
+        state: Active
+        text: Variable 'var_user_initialization_files_regex' is set to 'all_dotfiles'
+        applicability:
+          - rhel9-default
+    state: Active
+  - id: 03.15.02
+    title: System Security Plan
+    objective: System Security Plan
+    group: controls
+    assessment-requirements:
+      - id: 03.15.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.15.03
+    title: Rules of Behavior
+    objective: Rules of Behavior
+    group: controls
+    assessment-requirements:
+      - id: 03.15.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.16.01
+    title: Security Engineering Principles
+    objective: Security Engineering Principles
+    group: controls
+    assessment-requirements:
+      - id: 03.16.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.16.02
+    title: Unsupported System Components
+    objective: Unsupported System Components
+    group: controls
+    assessment-requirements:
+      - id: 03.16.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.16.03
+    title: External System Services
+    objective: External System Services
+    group: controls
+    assessment-requirements:
+      - id: 03.16.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.01
+    title: Supply Chain Risk Management Plan
+    objective: Supply Chain Risk Management Plan
+    group: controls
+    assessment-requirements:
+      - id: 03.17.01-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.02
+    title: Acquisition Strategies, Tools, and Methods
+    objective: Acquisition Strategies, Tools, and Methods
+    group: controls
+    assessment-requirements:
+      - id: 03.17.02-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft
+  - id: 03.17.03
+    title: Supply Chain Requirements and Processes
+    objective: Supply Chain Requirements and Processes
+    group: controls
+    assessment-requirements:
+      - id: 03.17.03-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-default
+    state: Draft

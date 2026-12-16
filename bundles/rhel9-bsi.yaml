@@ -1,0 +1,3 @@
+layers:
+  - governance/catalogs/rhel9-bsi-catalog.yaml
+  - governance/policies/rhel9-bsi-policy.yaml
