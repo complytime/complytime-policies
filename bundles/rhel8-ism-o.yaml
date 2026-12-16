@@ -1,0 +1,3 @@
+layers:
+  - governance/catalogs/rhel8-ism-o-catalog.yaml
+  - governance/policies/rhel8-ism-o-policy.yaml
