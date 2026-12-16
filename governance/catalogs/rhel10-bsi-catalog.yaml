@@ -1,0 +1,1659 @@
+metadata:
+  id: rhel10-bsi
+  type: ControlCatalog
+  gemara-version: 1.2.0
+  description: "Combined ControlCatalog for the 'bsi' profile on RHEL10: bsi_sys_1_1-rhel10, bsi_sys_1_3-rhel10. Requirement ids are unique per catalog, as complyctl requires."
+  author:
+    id: complianceascode
+    name: ComplianceAsCode Project
+    type: Software
+    uri: https://github.com/ComplianceAsCode/content
+  version: '1.0'
+  date: '2026-12-16T01:21:15Z'
+  applicability-groups:
+    - id: rhel10-basic
+      title: RHEL10 Basic Baseline
+      description: SYS.1.1 General Server (RHEL10) Basic level for RHEL10
+    - id: rhel10-standard
+      title: RHEL10 Standard Baseline
+      description: SYS.1.1 General Server (RHEL10) Standard level for RHEL10 (inherits Basic)
+    - id: rhel10-elevated
+      title: RHEL10 Elevated Baseline
+      description: SYS.1.1 General Server (RHEL10) Elevated level for RHEL10 (inherits Standard)
+title: BSI SYS.1.1 and SYS.1.3
+groups:
+  - id: controls
+    title: SYS.1.1 General Server (RHEL10)
+    description: SYS.1.1 General Server (RHEL10) controls
+controls:
+  - id: SYS.1.1.A1
+    title: Appropriate Installation
+    objective: Appropriate Installation
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A1-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.1.A2
+    title: User Authentication on Servers
+    objective: User Authentication on Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A2-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Draft
+  - id: SYS.1.1.A3
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A3-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Retired
+  - id: SYS.1.1.A4
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A4-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Retired
+  - id: SYS.1.1.A5
+    title: Protection of Interfaces
+    objective: Protection of Interfaces
+    group: controls
+    assessment-requirements:
+      - id: grub2_nousb_argument
+        state: Active
+        text: Rule 'grub2_nousb_argument' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: bios_disable_usb_boot
+        state: Active
+        text: Rule 'bios_disable_usb_boot' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_usb-storage_disabled
+        state: Active
+        text: Rule 'kernel_module_usb-storage_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: service_autofs_disabled
+        state: Active
+        text: Rule 'service_autofs_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_firewire-core_disabled
+        state: Active
+        text: Rule 'kernel_module_firewire-core_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.1.A6
+    title: Disabling Unnecessary Services
+    objective: Disabling Unnecessary Services
+    group: controls
+    assessment-requirements:
+      - id: mask_nonessential_services
+        state: Active
+        text: Rule 'mask_nonessential_services' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: configure_firewalld_ports
+        state: Active
+        text: Rule 'configure_firewalld_ports' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_bluetooth_disabled
+        state: Active
+        text: Rule 'kernel_module_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_cfg80211_disabled
+        state: Active
+        text: Rule 'kernel_module_cfg80211_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_iwlmvm_disabled
+        state: Active
+        text: Rule 'kernel_module_iwlmvm_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_iwlwifi_disabled
+        state: Active
+        text: Rule 'kernel_module_iwlwifi_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: kernel_module_mac80211_disabled
+        state: Active
+        text: Rule 'kernel_module_mac80211_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: service_bluetooth_disabled
+        state: Active
+        text: Rule 'service_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: wireless_disable_in_bios
+        state: Active
+        text: Rule 'wireless_disable_in_bios' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: wireless_disable_interfaces
+        state: Active
+        text: Rule 'wireless_disable_interfaces' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_home
+        state: Active
+        text: Rule 'partition_for_home' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_opt
+        state: Active
+        text: Rule 'partition_for_opt' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_var
+        state: Active
+        text: Rule 'partition_for_var' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_var_log
+        state: Active
+        text: Rule 'partition_for_var_log' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_usr
+        state: Active
+        text: Rule 'partition_for_usr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_tmp
+        state: Active
+        text: Rule 'partition_for_tmp' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: partition_for_var_tmp
+        state: Active
+        text: Rule 'partition_for_var_tmp' MUST be verified
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.1.A7
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A7-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Retired
+  - id: SYS.1.1.A8
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A8-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Retired
+  - id: SYS.1.1.A9
+    title: Using Anti-Virus Programs on Servers
+    objective: Using Anti-Virus Programs on Servers
+    group: controls
+    assessment-requirements:
+      - id: install_antivirus
+        state: Active
+        text: Rule 'install_antivirus' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: install_endpoint_security_software
+        state: Active
+        text: Rule 'install_endpoint_security_software' MUST be verified
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.1.A10
+    title: Logging
+    objective: Logging
+    group: controls
+    assessment-requirements:
+      - id: package_audit_installed
+        state: Active
+        text: Rule 'package_audit_installed' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: package_audit-libs_installed
+        state: Active
+        text: Rule 'package_audit-libs_installed' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: service_auditd_enabled
+        state: Active
+        text: Rule 'service_auditd_enabled' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: grub2_audit_argument
+        state: Active
+        text: Rule 'grub2_audit_argument' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: grub2_audit_backlog_limit_argument
+        state: Active
+        text: Rule 'grub2_audit_backlog_limit_argument' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_continue_loading
+        state: Active
+        text: Rule 'audit_rules_continue_loading' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_session_events
+        state: Active
+        text: Rule 'audit_rules_session_events' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_login_events_faillock
+        state: Active
+        text: Rule 'audit_rules_login_events_faillock' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_login_events_lastlog
+        state: Active
+        text: Rule 'audit_rules_login_events_lastlog' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_sysadmin_actions
+        state: Active
+        text: Rule 'audit_rules_sysadmin_actions' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_suid_auid_privilege_function
+        state: Active
+        text: Rule 'audit_rules_suid_auid_privilege_function' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_sudo_log_events
+        state: Active
+        text: Rule 'audit_sudo_log_events' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_privileged_commands
+        state: Active
+        text: Rule 'audit_rules_privileged_commands' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_execution_chcon
+        state: Active
+        text: Rule 'audit_rules_execution_chcon' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_execution_setfacl
+        state: Active
+        text: Rule 'audit_rules_execution_setfacl' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_chmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chmod' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_chown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chown' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fchmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmod' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fchmodat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmodat' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fchmodat2
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmodat2' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchown' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fchownat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchownat' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fremovexattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_fsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fsetxattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_lchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lchown' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_lremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lremovexattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_lsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lsetxattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_removexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_removexattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_dac_modification_setxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_setxattr' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: audit_rules_usergroup_modification_group
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_group' MUST be verified
+        applicability:
+          - rhel10-basic
+          - rhel10-standard
+      - id: audit_rules_usergroup_modification_gshadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_gshadow' MUST be verified
+        applicability:
+          - rhel10-basic
+          - rhel10-standard
+      - id: audit_rules_usergroup_modification_opasswd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_opasswd' MUST be verified
+        applicability:
+          - rhel10-basic
+          - rhel10-standard
+      - id: audit_rules_usergroup_modification_passwd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_passwd' MUST be verified
+        applicability:
+          - rhel10-basic
+          - rhel10-standard
+      - id: audit_rules_usergroup_modification_shadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_shadow' MUST be verified
+        applicability:
+          - rhel10-basic
+          - rhel10-standard
+      - id: audit_rules_privileged_commands_usermod
+        state: Active
+        text: Rule 'audit_rules_privileged_commands_usermod' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: var_audit_backlog_limit
+        state: Active
+        text: Variable 'var_audit_backlog_limit' is set to '8192'
+        applicability:
+          - rhel10-basic
+      - id: var_accounts_passwords_pam_faillock_dir
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_dir' is set to 'run'
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.1.A11
+    title: Defining a Security Policy for Servers
+    objective: Defining a Security Policy for Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A12
+    title: Planning the Use of Servers
+    objective: Planning the Use of Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A12-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A13
+    title: Procurement of Servers
+    objective: Procurement of Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A13-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A14
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A14-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.1.A15
+    title: Stable and Uninterruptible Power Supply [Building Services]
+    objective: Stable and Uninterruptible Power Supply [Building Services]
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A15-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A16
+    title: Secure Basic Configuration of Servers
+    objective: Secure Basic Configuration of Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A16-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: inherently met. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A17
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A17-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.1.A18
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A18-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.1.A19
+    title: Configuring Local Packet Filters
+    objective: Configuring Local Packet Filters
+    group: controls
+    assessment-requirements:
+      - id: service_firewalld_enabled
+        state: Active
+        text: Rule 'service_firewalld_enabled' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: package_firewalld_installed
+        state: Active
+        text: Rule 'package_firewalld_installed' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: unnecessary_firewalld_services_ports_disabled
+        state: Active
+        text: Rule 'unnecessary_firewalld_services_ports_disabled' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: set_firewalld_appropriate_zone
+        state: Active
+        text: Rule 'set_firewalld_appropriate_zone' MUST be verified
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A20
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A20-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.1.A21
+    title: Operational Documentation for Servers
+    objective: Operational Documentation for Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A21-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A22
+    title: Integration into Contingency Planning
+    objective: Integration into Contingency Planning
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A22-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A23
+    title: Monitoring Systems and Servers
+    objective: Monitoring Systems and Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A23-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A24
+    title: Security Checks for Servers
+    objective: Security Checks for Servers
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A24-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: inherently met. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A25
+    title: Controlled Decommissioning of a Server
+    objective: Controlled Decommissioning of a Server
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A25-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A35
+    title: Drawing Up and Maintaining an Operating Manual
+    objective: Drawing Up and Maintaining an Operating Manual
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A35-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.1.A37
+    title: Encapsulation of Security-Critical Applications and Operating System Components
+    objective: Encapsulation of Security-Critical Applications and Operating System Components
+    group: controls
+    assessment-requirements:
+      - id: package_libselinux_installed
+        state: Active
+        text: Rule 'package_libselinux_installed' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+          - rhel10-basic
+      - id: grub2_enable_selinux
+        state: Active
+        text: Rule 'grub2_enable_selinux' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+          - rhel10-basic
+      - id: selinux_not_disabled
+        state: Active
+        text: Rule 'selinux_not_disabled' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+          - rhel10-basic
+      - id: selinux_policytype
+        state: Active
+        text: Rule 'selinux_policytype' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+      - id: selinux_state
+        state: Active
+        text: Rule 'selinux_state' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+      - id: selinux_confinement_of_daemons
+        state: Active
+        text: Rule 'selinux_confinement_of_daemons' MUST be verified
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+      - id: var_selinux_policy_name
+        state: Active
+        text: Variable 'var_selinux_policy_name' is set to 'targeted'
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+      - id: var_selinux_state
+        state: Active
+        text: Variable 'var_selinux_state' is set to 'enforcing'
+        applicability:
+          - rhel10-standard
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A26
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A26-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Retired
+  - id: SYS.1.1.A27
+    title: Host-Based Attack Detection
+    objective: Host-Based Attack Detection
+    group: controls
+    assessment-requirements:
+      - id: install_hids
+        state: Active
+        text: Rule 'install_hids' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: package_aide_installed
+        state: Active
+        text: Rule 'package_aide_installed' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: aide_scan_notification
+        state: Active
+        text: Rule 'aide_scan_notification' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: aide_periodic_cron_checking
+        state: Active
+        text: Rule 'aide_periodic_cron_checking' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: aide_build_database
+        state: Active
+        text: Rule 'aide_build_database' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: rpm_verify_hashes
+        state: Active
+        text: Rule 'rpm_verify_hashes' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: rpm_verify_ownership
+        state: Active
+        text: Rule 'rpm_verify_ownership' MUST be verified
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A28
+    title: Increasing Availability Through Redundancy
+    objective: Increasing Availability Through Redundancy
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A28-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A29
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A29-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Retired
+  - id: SYS.1.1.A30
+    title: One Service per Server
+    objective: One Service per Server
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A30-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A31
+    title: Using Execution Control
+    objective: Using Execution Control
+    group: controls
+    assessment-requirements:
+      - id: fapolicy_default_deny
+        state: Active
+        text: Rule 'fapolicy_default_deny' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: package_fapolicyd_installed
+        state: Active
+        text: Rule 'package_fapolicyd_installed' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: service_fapolicyd_enabled
+        state: Active
+        text: Rule 'service_fapolicyd_enabled' MUST be verified
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A32
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A32-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Retired
+  - id: SYS.1.1.A33
+    title: Active Administration of Root Certificates
+    objective: Active Administration of Root Certificates
+    group: controls
+    assessment-requirements:
+      - id: only_allow_specific_certs
+        state: Active
+        text: Rule 'only_allow_specific_certs' MUST be verified
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A34
+    title: Hard Disk Encryption
+    objective: Hard Disk Encryption
+    group: controls
+    assessment-requirements:
+      - id: grub2_rng_core_default_quality_argument
+        state: Active
+        text: Rule 'grub2_rng_core_default_quality_argument' MUST be verified
+        applicability:
+          - rhel10-elevated
+      - id: encrypt_partitions
+        state: Active
+        text: Rule 'encrypt_partitions' MUST be verified
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A36
+    title: Protecting the Boot Process
+    objective: Protecting the Boot Process
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A36-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.1.A38
+    title: Hardening of the Host System by Means of a Read-Only File System
+    objective: Hardening of the Host System by Means of a Read-Only File System
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.1.A38-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: does not meet. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Deprecated
+  - id: SYS.1.3.A1
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A1-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Retired
+  - id: SYS.1.3.A2
+    title: Careful Allocation of IDs
+    objective: Careful Allocation of IDs
+    group: controls
+    assessment-requirements:
+      - id: account_unique_id
+        state: Active
+        text: Rule 'account_unique_id' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: account_unique_name
+        state: Active
+        text: Rule 'account_unique_name' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: group_unique_id
+        state: Active
+        text: Rule 'group_unique_id' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: group_unique_name
+        state: Active
+        text: Rule 'group_unique_name' MUST be verified
+        applicability:
+          - rhel10-basic
+      - id: gid_passwd_group_same
+        state: Active
+        text: Rule 'gid_passwd_group_same' MUST be verified
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.3.A3
+    title: No Automatic Integration of Removable Drives
+    objective: No Automatic Integration of Removable Drives
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A3-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.3.A4
+    title: Protection from Exploitation of Vulnerabilities in Applications
+    objective: Protection from Exploitation of Vulnerabilities in Applications
+    group: controls
+    assessment-requirements:
+      - id: bios_enable_execution_restrictions
+        state: Active
+        text: Rule 'bios_enable_execution_restrictions' MUST be verified
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.3.A5
+    title: Secure Installation of Software Packages
+    objective: Secure Installation of Software Packages
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A5-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-basic
+    state: Active
+  - id: SYS.1.3.A6
+    title: Managing Users and Groups
+    objective: Managing Users and Groups
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A6-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.3.A7
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A7-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.3.A8
+    title: Encrypted Access via Secure Shell
+    objective: Encrypted Access via Secure Shell
+    group: controls
+    assessment-requirements:
+      - id: service_sshd_enabled
+        state: Active
+        text: Rule 'service_sshd_enabled' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: sshd_allow_only_protocol2
+        state: Active
+        text: Rule 'sshd_allow_only_protocol2' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: firewalld_sshd_port_enabled
+        state: Active
+        text: Rule 'firewalld_sshd_port_enabled' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: package_telnet-server_removed
+        state: Active
+        text: Rule 'package_telnet-server_removed' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: package_telnet_removed
+        state: Active
+        text: Rule 'package_telnet_removed' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: sshd_disable_empty_passwords
+        state: Active
+        text: Rule 'sshd_disable_empty_passwords' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: sshd_disable_root_password_login
+        state: Active
+        text: Rule 'sshd_disable_root_password_login' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: sshd_enable_pubkey_auth
+        state: Active
+        text: Rule 'sshd_enable_pubkey_auth' MUST be verified
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.3.A9
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A9-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.3.A10
+    title: Preventing Further Intrusion When Vulnerabilities Are Exploited
+    objective: Preventing Further Intrusion When Vulnerabilities Are Exploited
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A10-shared-requirements
+        state: Active
+        text: The requirements for this control are declared by another control in this catalog (requirement ids are unique per catalog).
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.3.A11
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.3.A12
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A12-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-standard
+    state: Retired
+  - id: SYS.1.3.A13
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A13-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Retired
+  - id: SYS.1.3.A14
+    title: Preventing Unauthorised Collection of System and User Information
+    objective: Preventing Unauthorised Collection of System and User Information
+    group: controls
+    assessment-requirements:
+      - id: file_groupowner_grub2_cfg
+        state: Active
+        text: Rule 'file_groupowner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_grub2_cfg
+        state: Active
+        text: Rule 'file_owner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_grub2_cfg
+        state: Active
+        text: Rule 'file_permissions_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_user_cfg
+        state: Active
+        text: Rule 'file_groupowner_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_user_cfg
+        state: Active
+        text: Rule 'file_owner_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_user_cfg
+        state: Active
+        text: Rule 'file_permissions_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_efi_grub2_cfg
+        state: Active
+        text: Rule 'file_groupowner_efi_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_efi_grub2_cfg
+        state: Active
+        text: Rule 'file_owner_efi_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_efi_grub2_cfg
+        state: Active
+        text: Rule 'file_permissions_efi_grub2_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_efi_user_cfg
+        state: Active
+        text: Rule 'file_groupowner_efi_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_efi_user_cfg
+        state: Active
+        text: Rule 'file_owner_efi_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_efi_user_cfg
+        state: Active
+        text: Rule 'file_permissions_efi_user_cfg' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_motd
+        state: Active
+        text: Rule 'file_groupowner_etc_motd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_motd
+        state: Active
+        text: Rule 'file_owner_etc_motd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_motd
+        state: Active
+        text: Rule 'file_permissions_etc_motd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_issue
+        state: Active
+        text: Rule 'file_groupowner_etc_issue' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_issue
+        state: Active
+        text: Rule 'file_owner_etc_issue' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_issue
+        state: Active
+        text: Rule 'file_permissions_etc_issue' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_issue_net
+        state: Active
+        text: Rule 'file_groupowner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_issue_net
+        state: Active
+        text: Rule 'file_owner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_issue_net
+        state: Active
+        text: Rule 'file_permissions_etc_issue_net' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: package_cron_installed
+        state: Active
+        text: Rule 'package_cron_installed' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_crontab
+        state: Active
+        text: Rule 'file_groupowner_crontab' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_crontab
+        state: Active
+        text: Rule 'file_owner_crontab' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_crontab
+        state: Active
+        text: Rule 'file_permissions_crontab' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_hourly
+        state: Active
+        text: Rule 'file_groupowner_cron_hourly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_hourly
+        state: Active
+        text: Rule 'file_owner_cron_hourly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_hourly
+        state: Active
+        text: Rule 'file_permissions_cron_hourly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_daily
+        state: Active
+        text: Rule 'file_groupowner_cron_daily' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_daily
+        state: Active
+        text: Rule 'file_owner_cron_daily' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_daily
+        state: Active
+        text: Rule 'file_permissions_cron_daily' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_weekly
+        state: Active
+        text: Rule 'file_groupowner_cron_weekly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_weekly
+        state: Active
+        text: Rule 'file_owner_cron_weekly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_weekly
+        state: Active
+        text: Rule 'file_permissions_cron_weekly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_monthly
+        state: Active
+        text: Rule 'file_groupowner_cron_monthly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_monthly
+        state: Active
+        text: Rule 'file_owner_cron_monthly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_monthly
+        state: Active
+        text: Rule 'file_permissions_cron_monthly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_yearly
+        state: Active
+        text: Rule 'file_groupowner_cron_yearly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_yearly
+        state: Active
+        text: Rule 'file_owner_cron_yearly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_yearly
+        state: Active
+        text: Rule 'file_permissions_cron_yearly' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_d
+        state: Active
+        text: Rule 'file_groupowner_cron_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_d
+        state: Active
+        text: Rule 'file_owner_cron_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_d
+        state: Active
+        text: Rule 'file_permissions_cron_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_cron_allow
+        state: Active
+        text: Rule 'file_groupowner_cron_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_cron_allow
+        state: Active
+        text: Rule 'file_owner_cron_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_cron_allow
+        state: Active
+        text: Rule 'file_permissions_cron_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_at_allow
+        state: Active
+        text: Rule 'file_groupowner_at_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_at_allow
+        state: Active
+        text: Rule 'file_owner_at_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_at_allow
+        state: Active
+        text: Rule 'file_permissions_at_allow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_sshd_config
+        state: Active
+        text: Rule 'file_groupowner_sshd_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_sshd_config
+        state: Active
+        text: Rule 'file_owner_sshd_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_sshd_config
+        state: Active
+        text: Rule 'file_permissions_sshd_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: directory_groupowner_sshd_config_d
+        state: Active
+        text: Rule 'directory_groupowner_sshd_config_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: directory_owner_sshd_config_d
+        state: Active
+        text: Rule 'directory_owner_sshd_config_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: directory_permissions_sshd_config_d
+        state: Active
+        text: Rule 'directory_permissions_sshd_config_d' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_sshd_drop_in_config
+        state: Active
+        text: Rule 'file_owner_sshd_drop_in_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_sshd_drop_in_config
+        state: Active
+        text: Rule 'file_groupowner_sshd_drop_in_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_sshd_drop_in_config
+        state: Active
+        text: Rule 'file_permissions_sshd_drop_in_config' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupownership_sshd_private_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_sshd_private_key
+        state: Active
+        text: Rule 'file_ownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_sshd_private_key
+        state: Active
+        text: Rule 'file_permissions_sshd_private_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_ownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_sshd_pub_key
+        state: Active
+        text: Rule 'file_permissions_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_group_ownership_var_log_audit
+        state: Active
+        text: Rule 'file_group_ownership_var_log_audit' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_var_log_audit
+        state: Active
+        text: Rule 'file_ownership_var_log_audit' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_var_log_audit
+        state: Active
+        text: Rule 'file_permissions_var_log_audit' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupownership_audit_configuration
+        state: Active
+        text: Rule 'file_groupownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_audit_configuration
+        state: Active
+        text: Rule 'file_ownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_audit_configuration
+        state: Active
+        text: Rule 'file_permissions_audit_configuration' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupownership_audit_binaries
+        state: Active
+        text: Rule 'file_groupownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_audit_binaries
+        state: Active
+        text: Rule 'file_ownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_audit_binaries
+        state: Active
+        text: Rule 'file_permissions_audit_binaries' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_passwd
+        state: Active
+        text: Rule 'file_owner_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_owner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_backup_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_group
+        state: Active
+        text: Rule 'file_groupowner_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_group
+        state: Active
+        text: Rule 'file_owner_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_group
+        state: Active
+        text: Rule 'file_permissions_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_backup_etc_group
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_backup_etc_group
+        state: Active
+        text: Rule 'file_owner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_backup_etc_group
+        state: Active
+        text: Rule 'file_permissions_backup_etc_group' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_shadow
+        state: Active
+        text: Rule 'file_owner_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_backup_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_shells
+        state: Active
+        text: Rule 'file_groupowner_etc_shells' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_shells
+        state: Active
+        text: Rule 'file_owner_etc_shells' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_shells
+        state: Active
+        text: Rule 'file_permissions_etc_shells' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_unauthorized_world_writable
+        state: Active
+        text: Rule 'file_permissions_unauthorized_world_writable' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: no_files_or_dirs_unowned_by_user
+        state: Active
+        text: Rule 'no_files_or_dirs_unowned_by_user' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: no_files_or_dirs_ungroupowned
+        state: Active
+        text: Rule 'no_files_or_dirs_ungroupowned' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_ungroupowned
+        state: Active
+        text: Rule 'file_permissions_ungroupowned' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_unauthorized_suid
+        state: Active
+        text: Rule 'file_permissions_unauthorized_suid' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_unauthorized_sgid
+        state: Active
+        text: Rule 'file_permissions_unauthorized_sgid' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupownership_home_directories
+        state: Active
+        text: Rule 'file_groupownership_home_directories' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_ownership_home_directories
+        state: Active
+        text: Rule 'file_ownership_home_directories' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_home_directories
+        state: Active
+        text: Rule 'file_permissions_home_directories' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_security_opasswd
+        state: Active
+        text: Rule 'file_groupowner_etc_security_opasswd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_security_opasswd
+        state: Active
+        text: Rule 'file_owner_etc_security_opasswd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_security_opasswd
+        state: Active
+        text: Rule 'file_permissions_etc_security_opasswd' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_groupowner_etc_security_opasswd_old
+        state: Active
+        text: Rule 'file_groupowner_etc_security_opasswd_old' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_owner_etc_security_opasswd_old
+        state: Active
+        text: Rule 'file_owner_etc_security_opasswd_old' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permissions_etc_security_opasswd_old
+        state: Active
+        text: Rule 'file_permissions_etc_security_opasswd_old' MUST be verified
+        applicability:
+          - rhel10-standard
+      - id: file_permission_user_bash_history
+        state: Active
+        text: Rule 'file_permission_user_bash_history' MUST be verified
+        applicability:
+          - rhel10-standard
+    state: Active
+  - id: SYS.1.3.A15
+    title: ELIMINATED
+    objective: ELIMINATED
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A15-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: not applicable. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Retired
+  - id: SYS.1.3.A16
+    title: Additional Prevention of Further Intrusion When Vulnerabilities Are Exploited
+    objective: Additional Prevention of Further Intrusion When Vulnerabilities Are Exploited
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A16-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: manual. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Active
+  - id: SYS.1.3.A17
+    title: Additional Kernel Protection
+    objective: Additional Kernel Protection
+    group: controls
+    assessment-requirements:
+      - id: SYS.1.3.A17-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: does not meet. Manual assessment required.'
+        applicability:
+          - rhel10-elevated
+    state: Deprecated
