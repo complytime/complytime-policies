@@ -9,7 +9,7 @@ metadata:
     name: ComplianceAsCode Project
     type: Software
     uri: https://github.com/ComplianceAsCode/content
-  date: '2026-09-10T19:10:43Z'
+  date: '2026-12-16T01:21:46Z'
   mapping-references:
     - id: nist-800-53-rev5-rhel8
       title: NIST SP 800-53 Rev 5 Control Catalog for RHEL8
@@ -126,6 +126,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_password_pam_dictcheck
+          label: Password Pam Dictcheck
+          description: ComplianceAsCode sets var_password_pam_dictcheck to '1' for this control.
+          accepted-values:
+            - '1'
     - id: accounts_password_pam_difok
       requirement-id: accounts_password_pam_difok
       frequency: on-demand
@@ -166,6 +172,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_password_pam_maxsequence
+          label: Password Pam Maxsequence
+          description: ComplianceAsCode sets var_password_pam_maxsequence to '3' for this control.
+          accepted-values:
+            - '3'
     - id: accounts_password_pam_minlen
       requirement-id: accounts_password_pam_minlen
       frequency: on-demand
@@ -208,9 +220,9 @@ adherence:
             - '24'
         - id: var_password_pam_remember_control_flag
           label: Password Pam Remember Control Flag
-          description: ComplianceAsCode sets var_password_pam_remember_control_flag to 'requisite_or_required' for this control.
+          description: ComplianceAsCode sets var_password_pam_remember_control_flag to 'requisite,required' for this control.
           accepted-values:
-            - requisite_or_required
+            - requisite,required
     - id: accounts_password_pam_pwhistory_remember_system_auth
       requirement-id: accounts_password_pam_pwhistory_remember_system_auth
       frequency: on-demand
@@ -226,9 +238,9 @@ adherence:
             - '24'
         - id: var_password_pam_remember_control_flag
           label: Password Pam Remember Control Flag
-          description: ComplianceAsCode sets var_password_pam_remember_control_flag to 'requisite_or_required' for this control.
+          description: ComplianceAsCode sets var_password_pam_remember_control_flag to 'requisite,required' for this control.
           accepted-values:
-            - requisite_or_required
+            - requisite,required
     - id: accounts_password_pam_pwhistory_use_authtok
       requirement-id: accounts_password_pam_pwhistory_use_authtok
       frequency: on-demand
@@ -278,6 +290,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_accounts_maximum_age_login_defs
+          label: Accounts Maximum Age Login Defs
+          description: ComplianceAsCode sets var_accounts_maximum_age_login_defs to '365' for this control.
+          accepted-values:
+            - '365'
     - id: accounts_password_set_warn_age_existing
       requirement-id: accounts_password_set_warn_age_existing
       frequency: on-demand
@@ -385,9 +403,9 @@ adherence:
       parameters:
         - id: var_accounts_tmout
           label: Accounts Tmout
-          description: ComplianceAsCode sets var_accounts_tmout to '15_min' for this control.
+          description: ComplianceAsCode sets var_accounts_tmout to '900' for this control.
           accepted-values:
-            - 15_min
+            - '900'
     - id: accounts_umask_etc_bashrc
       requirement-id: accounts_umask_etc_bashrc
       frequency: on-demand
@@ -672,6 +690,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_accounts_passwords_pam_faillock_dir
+          label: Accounts Passwords Pam Faillock Dir
+          description: ComplianceAsCode sets var_accounts_passwords_pam_faillock_dir to '/var/run/faillock' for this control.
+          accepted-values:
+            - /var/run/faillock
     - id: audit_rules_login_events_lastlog
       requirement-id: audit_rules_login_events_lastlog
       frequency: on-demand
@@ -906,9 +930,9 @@ adherence:
       parameters:
         - id: var_auditd_disk_error_action
           label: Auditd Disk Error Action
-          description: ComplianceAsCode sets var_auditd_disk_error_action to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_auditd_disk_error_action to 'syslog|single|halt' for this control.
           accepted-values:
-            - cis_rhel8
+            - syslog|single|halt
     - id: auditd_data_disk_full_action
       requirement-id: auditd_data_disk_full_action
       frequency: on-demand
@@ -919,9 +943,9 @@ adherence:
       parameters:
         - id: var_auditd_disk_full_action
           label: Auditd Disk Full Action
-          description: ComplianceAsCode sets var_auditd_disk_full_action to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_auditd_disk_full_action to 'single|halt' for this control.
           accepted-values:
-            - cis_rhel8
+            - single|halt
     - id: auditd_data_retention_admin_space_left_action
       requirement-id: auditd_data_retention_admin_space_left_action
       frequency: on-demand
@@ -929,6 +953,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_auditd_admin_space_left_action
+          label: Auditd Admin Space Left Action
+          description: ComplianceAsCode sets var_auditd_admin_space_left_action to 'single|halt' for this control.
+          accepted-values:
+            - single|halt
     - id: auditd_data_retention_max_log_file
       requirement-id: auditd_data_retention_max_log_file
       frequency: on-demand
@@ -950,11 +980,6 @@ adherence:
           type: Behavioral
           mode: Automated
       parameters:
-        - id: var_auditd_max_log_file
-          label: Auditd Max Log File
-          description: ComplianceAsCode sets var_auditd_max_log_file to '8' for this control.
-          accepted-values:
-            - '8'
         - id: var_auditd_max_log_file_action
           label: Auditd Max Log File Action
           description: ComplianceAsCode sets var_auditd_max_log_file_action to 'keep_logs' for this control.
@@ -970,9 +995,9 @@ adherence:
       parameters:
         - id: var_auditd_space_left_action
           label: Auditd Space Left Action
-          description: ComplianceAsCode sets var_auditd_space_left_action to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_auditd_space_left_action to 'email|exec|single|halt' for this control.
           accepted-values:
-            - cis_rhel8
+            - email|exec|single|halt
     - id: banner_etc_issue_cis
       requirement-id: banner_etc_issue_cis
       frequency: on-demand
@@ -983,9 +1008,9 @@ adherence:
       parameters:
         - id: cis_banner_text
           label: Cis Banner Text
-          description: ComplianceAsCode sets cis_banner_text to 'cis' for this control.
+          description: ComplianceAsCode sets cis_banner_text to 'Authorized users only. All activity may be monitored and reported.' for this control.
           accepted-values:
-            - cis
+            - Authorized users only. All activity may be monitored and reported.
     - id: banner_etc_issue_net_cis
       requirement-id: banner_etc_issue_net_cis
       frequency: on-demand
@@ -996,9 +1021,9 @@ adherence:
       parameters:
         - id: cis_banner_text
           label: Cis Banner Text
-          description: ComplianceAsCode sets cis_banner_text to 'cis' for this control.
+          description: ComplianceAsCode sets cis_banner_text to 'Authorized users only. All activity may be monitored and reported.' for this control.
           accepted-values:
-            - cis
+            - Authorized users only. All activity may be monitored and reported.
     - id: banner_etc_motd_cis
       requirement-id: banner_etc_motd_cis
       frequency: on-demand
@@ -1009,9 +1034,9 @@ adherence:
       parameters:
         - id: cis_banner_text
           label: Cis Banner Text
-          description: ComplianceAsCode sets cis_banner_text to 'cis' for this control.
+          description: ComplianceAsCode sets cis_banner_text to 'Authorized users only. All activity may be monitored and reported.' for this control.
           accepted-values:
-            - cis
+            - Authorized users only. All activity may be monitored and reported.
     - id: chronyd_run_as_chrony_user
       requirement-id: chronyd_run_as_chrony_user
       frequency: on-demand
@@ -1026,6 +1051,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_multiple_time_servers
+          label: Multiple Time Servers
+          description: ComplianceAsCode sets var_multiple_time_servers to '0.rhel.pool.ntp.org,1.rhel.pool.ntp.org,2.rhel.pool.ntp.org,3.rhel.pool.ntp.org' for this control.
+          accepted-values:
+            - 0.rhel.pool.ntp.org,1.rhel.pool.ntp.org,2.rhel.pool.ntp.org,3.rhel.pool.ntp.org
     - id: configure_custom_crypto_policy_cis
       requirement-id: configure_custom_crypto_policy_cis
       frequency: on-demand
@@ -1103,6 +1134,17 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: dconf_login_banner_contents
+          label: Dconf Login Banner Contents
+          description: ComplianceAsCode sets dconf_login_banner_contents to 'Authorized uses only. All activity may be monitored and reported.' for this control.
+          accepted-values:
+            - Authorized uses only. All activity may be monitored and reported.
+        - id: dconf_login_banner_text
+          label: Dconf Login Banner Text
+          description: ComplianceAsCode sets dconf_login_banner_text to '^(Authorized[\\s\\n]+uses[\\s\\n]+only\\.[\\s\\n]+All[\\s\\n]+activity[\\s\\n]+may[\\s\\n]+be[\\s\\n]+monitored[\\s\\n]+and[\\s\\n]+reported\\.|^(?!.*(\\\\|fedora|rhel|sle|ubuntu)).*)$' for this control.
+          accepted-values:
+            - ^(Authorized[\s\n]+uses[\s\n]+only\.[\s\n]+All[\s\n]+activity[\s\n]+may[\s\n]+be[\s\n]+monitored[\s\n]+and[\s\n]+reported\.|^(?!.*(\\|fedora|rhel|sle|ubuntu)).*)$
     - id: dconf_gnome_screensaver_idle_delay
       requirement-id: dconf_gnome_screensaver_idle_delay
       frequency: on-demand
@@ -1110,6 +1152,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: inactivity_timeout_value
+          label: Inactivity Timeout
+          description: ComplianceAsCode sets inactivity_timeout_value to '900' for this control.
+          accepted-values:
+            - '900'
     - id: dconf_gnome_screensaver_lock_delay
       requirement-id: dconf_gnome_screensaver_lock_delay
       frequency: on-demand
@@ -1120,9 +1168,9 @@ adherence:
       parameters:
         - id: var_screensaver_lock_delay
           label: Screensaver Lock Delay
-          description: ComplianceAsCode sets var_screensaver_lock_delay to '5_seconds' for this control.
+          description: ComplianceAsCode sets var_screensaver_lock_delay to '5' for this control.
           accepted-values:
-            - 5_seconds
+            - '5'
     - id: dconf_gnome_screensaver_user_locks
       requirement-id: dconf_gnome_screensaver_user_locks
       frequency: on-demand
@@ -1209,9 +1257,9 @@ adherence:
       parameters:
         - id: var_pam_wheel_group_for_su
           label: Pam Wheel Group For Su
-          description: ComplianceAsCode sets var_pam_wheel_group_for_su to 'cis' for this control.
+          description: ComplianceAsCode sets var_pam_wheel_group_for_su to 'sugroup' for this control.
           accepted-values:
-            - cis
+            - sugroup
     - id: ensure_redhat_gpgkey_installed
       requirement-id: ensure_redhat_gpgkey_installed
       frequency: on-demand
@@ -1751,6 +1799,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: var_user_initialization_files_regex
+          label: User Initialization Files Regex
+          description: ComplianceAsCode sets var_user_initialization_files_regex to '^\\.[\\w\\- ]+$' for this control.
+          accepted-values:
+            - ^\.[\w\- ]+$
     - id: file_permissions_at_allow
       requirement-id: file_permissions_at_allow
       frequency: on-demand
@@ -2940,9 +2994,9 @@ adherence:
       parameters:
         - id: var_password_hashing_algorithm
           label: Password Hashing Algorithm
-          description: ComplianceAsCode sets var_password_hashing_algorithm to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_password_hashing_algorithm to 'YESCRYPT|SHA512' for this control.
           accepted-values:
-            - cis_rhel8
+            - YESCRYPT|SHA512
     - id: set_password_hashing_algorithm_passwordauth
       requirement-id: set_password_hashing_algorithm_passwordauth
       frequency: on-demand
@@ -2951,16 +3005,11 @@ adherence:
           type: Behavioral
           mode: Automated
       parameters:
-        - id: var_password_hashing_algorithm
-          label: Password Hashing Algorithm
-          description: ComplianceAsCode sets var_password_hashing_algorithm to 'cis_rhel8' for this control.
-          accepted-values:
-            - cis_rhel8
         - id: var_password_hashing_algorithm_pam
           label: Password Hashing Algorithm Pam
-          description: ComplianceAsCode sets var_password_hashing_algorithm_pam to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_password_hashing_algorithm_pam to 'yescrypt|sha512' for this control.
           accepted-values:
-            - cis_rhel8
+            - yescrypt|sha512
     - id: set_password_hashing_algorithm_systemauth
       requirement-id: set_password_hashing_algorithm_systemauth
       frequency: on-demand
@@ -2969,16 +3018,11 @@ adherence:
           type: Behavioral
           mode: Automated
       parameters:
-        - id: var_password_hashing_algorithm
-          label: Password Hashing Algorithm
-          description: ComplianceAsCode sets var_password_hashing_algorithm to 'cis_rhel8' for this control.
-          accepted-values:
-            - cis_rhel8
         - id: var_password_hashing_algorithm_pam
           label: Password Hashing Algorithm Pam
-          description: ComplianceAsCode sets var_password_hashing_algorithm_pam to 'cis_rhel8' for this control.
+          description: ComplianceAsCode sets var_password_hashing_algorithm_pam to 'yescrypt|sha512' for this control.
           accepted-values:
-            - cis_rhel8
+            - yescrypt|sha512
     - id: socket_systemd-journal-remote_disabled
       requirement-id: socket_systemd-journal-remote_disabled
       frequency: on-demand
@@ -3059,9 +3103,9 @@ adherence:
       parameters:
         - id: sshd_idle_timeout_value
           label: Sshd Idle Timeout
-          description: ComplianceAsCode sets sshd_idle_timeout_value to '5_minutes' for this control.
+          description: ComplianceAsCode sets sshd_idle_timeout_value to '300' for this control.
           accepted-values:
-            - 5_minutes
+            - '300'
     - id: sshd_set_keepalive
       requirement-id: sshd_set_keepalive
       frequency: on-demand
@@ -3172,9 +3216,9 @@ adherence:
       parameters:
         - id: var_sudo_timestamp_timeout
           label: Sudo Timestamp Timeout
-          description: ComplianceAsCode sets var_sudo_timestamp_timeout to '15_minutes' for this control.
+          description: ComplianceAsCode sets var_sudo_timestamp_timeout to '15' for this control.
           accepted-values:
-            - 15_minutes
+            - '15'
     - id: sysctl_fs_protected_hardlinks
       requirement-id: sysctl_fs_protected_hardlinks
       frequency: on-demand
@@ -3231,6 +3275,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_all_accept_redirects_value
+          label: Sysctl Net Ipv4 Conf All Accept Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_accept_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_all_accept_source_route
       requirement-id: sysctl_net_ipv4_conf_all_accept_source_route
       frequency: on-demand
@@ -3238,6 +3288,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_all_accept_source_route_value
+          label: Sysctl Net Ipv4 Conf All Accept Source Route
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_accept_source_route_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_all_forwarding
       requirement-id: sysctl_net_ipv4_conf_all_forwarding
       frequency: on-demand
@@ -3252,6 +3308,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_all_log_martians_value
+          label: Sysctl Net Ipv4 Conf All Log Martians
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_log_martians_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv4_conf_all_rp_filter
       requirement-id: sysctl_net_ipv4_conf_all_rp_filter
       frequency: on-demand
@@ -3262,9 +3324,9 @@ adherence:
       parameters:
         - id: sysctl_net_ipv4_conf_all_rp_filter_value
           label: Sysctl Net Ipv4 Conf All Rp Filter
-          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_rp_filter_value to 'enabled' for this control.
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_rp_filter_value to '1' for this control.
           accepted-values:
-            - enabled
+            - '1'
     - id: sysctl_net_ipv4_conf_all_secure_redirects
       requirement-id: sysctl_net_ipv4_conf_all_secure_redirects
       frequency: on-demand
@@ -3272,6 +3334,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_all_secure_redirects_value
+          label: Sysctl Net Ipv4 Conf All Secure Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_all_secure_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_all_send_redirects
       requirement-id: sysctl_net_ipv4_conf_all_send_redirects
       frequency: on-demand
@@ -3286,6 +3354,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_accept_redirects_value
+          label: Sysctl Net Ipv4 Conf Default Accept Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_accept_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_default_accept_source_route
       requirement-id: sysctl_net_ipv4_conf_default_accept_source_route
       frequency: on-demand
@@ -3293,6 +3367,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_accept_source_route_value
+          label: Sysctl Net Ipv4 Conf Default Accept Source Route
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_accept_source_route_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_default_forwarding
       requirement-id: sysctl_net_ipv4_conf_default_forwarding
       frequency: on-demand
@@ -3300,6 +3380,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_forwarding_value
+          label: Sysctl Net Ipv4 Conf Default Forwarding
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_forwarding_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_default_log_martians
       requirement-id: sysctl_net_ipv4_conf_default_log_martians
       frequency: on-demand
@@ -3307,6 +3393,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_log_martians_value
+          label: Sysctl Net Ipv4 Conf Default Log Martians
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_log_martians_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv4_conf_default_rp_filter
       requirement-id: sysctl_net_ipv4_conf_default_rp_filter
       frequency: on-demand
@@ -3314,6 +3406,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_rp_filter_value
+          label: Sysctl Net Ipv4 Conf Default Rp Filter
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_rp_filter_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv4_conf_default_secure_redirects
       requirement-id: sysctl_net_ipv4_conf_default_secure_redirects
       frequency: on-demand
@@ -3321,6 +3419,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_conf_default_secure_redirects_value
+          label: Sysctl Net Ipv4 Conf Default Secure Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv4_conf_default_secure_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv4_conf_default_send_redirects
       requirement-id: sysctl_net_ipv4_conf_default_send_redirects
       frequency: on-demand
@@ -3335,6 +3439,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value
+          label: Sysctl Net Ipv4 Icmp Echo Ignore Broadcasts
+          description: ComplianceAsCode sets sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
       requirement-id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
       frequency: on-demand
@@ -3342,6 +3452,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value
+          label: Sysctl Net Ipv4 Icmp Ignore Bogus Error Responses
+          description: ComplianceAsCode sets sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv4_ip_forward
       requirement-id: sysctl_net_ipv4_ip_forward
       frequency: on-demand
@@ -3356,6 +3472,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv4_tcp_syncookies_value
+          label: Sysctl Net Ipv4 Tcp Syncookies
+          description: ComplianceAsCode sets sysctl_net_ipv4_tcp_syncookies_value to '1' for this control.
+          accepted-values:
+            - '1'
     - id: sysctl_net_ipv6_conf_all_accept_ra
       requirement-id: sysctl_net_ipv6_conf_all_accept_ra
       frequency: on-demand
@@ -3363,6 +3485,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_all_accept_ra_value
+          label: Sysctl Net Ipv6 Conf All Accept Ra
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_all_accept_ra_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_all_accept_redirects
       requirement-id: sysctl_net_ipv6_conf_all_accept_redirects
       frequency: on-demand
@@ -3370,6 +3498,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_all_accept_redirects_value
+          label: Sysctl Net Ipv6 Conf All Accept Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_all_accept_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_all_accept_source_route
       requirement-id: sysctl_net_ipv6_conf_all_accept_source_route
       frequency: on-demand
@@ -3377,6 +3511,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_all_accept_source_route_value
+          label: Sysctl Net Ipv6 Conf All Accept Source Route
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_all_accept_source_route_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_all_forwarding
       requirement-id: sysctl_net_ipv6_conf_all_forwarding
       frequency: on-demand
@@ -3384,6 +3524,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_all_forwarding_value
+          label: Sysctl Net Ipv6 Conf All Forwarding
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_all_forwarding_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_default_accept_ra
       requirement-id: sysctl_net_ipv6_conf_default_accept_ra
       frequency: on-demand
@@ -3391,6 +3537,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_default_accept_ra_value
+          label: Sysctl Net Ipv6 Conf Default Accept Ra
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_default_accept_ra_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_default_accept_redirects
       requirement-id: sysctl_net_ipv6_conf_default_accept_redirects
       frequency: on-demand
@@ -3398,6 +3550,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_default_accept_redirects_value
+          label: Sysctl Net Ipv6 Conf Default Accept Redirects
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_default_accept_redirects_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_default_accept_source_route
       requirement-id: sysctl_net_ipv6_conf_default_accept_source_route
       frequency: on-demand
@@ -3405,6 +3563,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_default_accept_source_route_value
+          label: Sysctl Net Ipv6 Conf Default Accept Source Route
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_default_accept_source_route_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: sysctl_net_ipv6_conf_default_forwarding
       requirement-id: sysctl_net_ipv6_conf_default_forwarding
       frequency: on-demand
@@ -3412,6 +3576,12 @@ adherence:
         - id: openscap-automated
           type: Behavioral
           mode: Automated
+      parameters:
+        - id: sysctl_net_ipv6_conf_default_forwarding_value
+          label: Sysctl Net Ipv6 Conf Default Forwarding
+          description: ComplianceAsCode sets sysctl_net_ipv6_conf_default_forwarding_value to '0' for this control.
+          accepted-values:
+            - '0'
     - id: use_pam_wheel_group_for_su
       requirement-id: use_pam_wheel_group_for_su
       frequency: on-demand
@@ -3422,9 +3592,9 @@ adherence:
       parameters:
         - id: var_pam_wheel_group_for_su
           label: Pam Wheel Group For Su
-          description: ComplianceAsCode sets var_pam_wheel_group_for_su to 'cis' for this control.
+          description: ComplianceAsCode sets var_pam_wheel_group_for_su to 'sugroup' for this control.
           accepted-values:
-            - cis
+            - sugroup
     - id: wireless_disable_interfaces
       requirement-id: wireless_disable_interfaces
       frequency: on-demand
