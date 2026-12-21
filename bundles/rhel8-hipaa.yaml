@@ -1,0 +1,3 @@
+layers:
+  - governance/catalogs/rhel8-hipaa-catalog.yaml
+  - governance/policies/rhel8-hipaa-policy.yaml

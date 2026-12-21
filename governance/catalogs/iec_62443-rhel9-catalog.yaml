@@ -1,0 +1,3044 @@
+metadata:
+  id: iec_62443-rhel9
+  type: ControlCatalog
+  gemara-version: 1.2.0
+  description: IEC 62443 controls for RHEL9, generated from ComplianceAsCode
+  author:
+    id: complianceascode
+    name: ComplianceAsCode Project
+    type: Software
+    uri: https://github.com/ComplianceAsCode/content
+  version: ''
+  date: '2026-12-16T01:21:08Z'
+  applicability-groups:
+    - id: rhel9-sl1
+      title: RHEL9 Sl1 Baseline
+      description: IEC 62443 Sl1 level for RHEL9
+    - id: rhel9-sl2
+      title: RHEL9 Sl2 Baseline
+      description: IEC 62443 Sl2 level for RHEL9 (inherits Sl1)
+title: 'Security for industrial automation and control systems - Part 4-2: Technical security requirements for IACS components'
+groups:
+  - id: controls
+    title: IEC 62443
+    description: IEC 62443 controls
+controls:
+  - id: CR 1.1
+    title: Human user identification and authentication
+    objective: Human user identification and authentication
+    group: controls
+    assessment-requirements:
+      - id: sshd_enable_pam
+        state: Active
+        text: Rule 'sshd_enable_pam' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: gnome_gdm_disable_automatic_login
+        state: Active
+        text: Rule 'gnome_gdm_disable_automatic_login' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sssd_enable_pam_services
+        state: Active
+        text: Rule 'sssd_enable_pam_services' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: require_emergency_target_auth
+        state: Active
+        text: Rule 'require_emergency_target_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: require_singleuser_auth
+        state: Active
+        text: Rule 'require_singleuser_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 1.1 RE(1)
+    title: Unique identification and authentication
+    objective: Unique identification and authentication
+    group: controls
+    assessment-requirements:
+      - id: account_unique_name
+        state: Active
+        text: Rule 'account_unique_name' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: account_unique_id
+        state: Active
+        text: Rule 'account_unique_id' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 1.2
+    title: Software process and device identification and authentication
+    objective: Software process and device identification and authentication
+    group: controls
+    assessment-requirements:
+      - id: dconf_gnome_disable_automount
+        state: Active
+        text: Rule 'dconf_gnome_disable_automount' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: dconf_gnome_disable_automount_open
+        state: Active
+        text: Rule 'dconf_gnome_disable_automount_open' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: kernel_module_usb-storage_disabled
+        state: Active
+        text: Rule 'kernel_module_usb-storage_disabled' MUST be verified
+        applicability:
+          - rhel9-sl2
+          - rhel9-sl1
+    state: Draft
+  - id: CR 1.3
+    title: Account management
+    objective: Account management
+    group: controls
+    assessment-requirements:
+      - id: accounts_authorized_local_users
+        state: Active
+        text: Rule 'accounts_authorized_local_users' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: no_password_auth_for_systemaccounts
+        state: Active
+        text: Rule 'no_password_auth_for_systemaccounts' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: no_shelllogin_for_systemaccounts
+        state: Active
+        text: Rule 'no_shelllogin_for_systemaccounts' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_authorized_local_users_regex
+        state: Active
+        text: Variable 'var_accounts_authorized_local_users_regex' is set to 'rhel9'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 1.4
+    title: Identifier management
+    objective: Identifier management
+    group: controls
+    assessment-requirements:
+      - id: group_unique_id
+        state: Active
+        text: Rule 'group_unique_id' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: group_unique_name
+        state: Active
+        text: Rule 'group_unique_name' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: account_disable_post_pw_expiration
+        state: Active
+        text: Rule 'account_disable_post_pw_expiration' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_set_post_pw_existing
+        state: Active
+        text: Rule 'accounts_set_post_pw_existing' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_account_disable_post_pw_expiration
+        state: Active
+        text: Variable 'var_account_disable_post_pw_expiration' is set to '45'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 1.5
+    title: Authenticator management
+    objective: Authenticator management
+    group: controls
+    assessment-requirements:
+      - id: accounts_minimum_age_login_defs
+        state: Active
+        text: Rule 'accounts_minimum_age_login_defs' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_all_shadowed
+        state: Active
+        text: Rule 'accounts_password_all_shadowed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_last_change_is_in_past
+        state: Active
+        text: Rule 'accounts_password_last_change_is_in_past' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_dictcheck
+        state: Active
+        text: Rule 'accounts_password_pam_dictcheck' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_difok
+        state: Active
+        text: Rule 'accounts_password_pam_difok' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_enforce_root
+        state: Active
+        text: Rule 'accounts_password_pam_enforce_root' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_maxrepeat
+        state: Active
+        text: Rule 'accounts_password_pam_maxrepeat' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_maxsequence
+        state: Active
+        text: Rule 'accounts_password_pam_maxsequence' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_minclass
+        state: Active
+        text: Rule 'accounts_password_pam_minclass' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_minlen
+        state: Active
+        text: Rule 'accounts_password_pam_minlen' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_pam_pwhistory_enforce_for_root
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_enforce_for_root' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_set_min_life_existing
+        state: Active
+        text: Rule 'accounts_password_set_min_life_existing' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_set_warn_age_existing
+        state: Active
+        text: Rule 'accounts_password_set_warn_age_existing' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_password_warn_age_login_defs
+        state: Active
+        text: Rule 'accounts_password_warn_age_login_defs' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: ensure_root_password_configured
+        state: Active
+        text: Rule 'ensure_root_password_configured' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: no_empty_passwords_etc_shadow
+        state: Active
+        text: Rule 'no_empty_passwords_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: set_password_hashing_algorithm_libuserconf
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_libuserconf' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: set_password_hashing_algorithm_logindefs
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_logindefs' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: set_password_hashing_algorithm_passwordauth
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_passwordauth' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: set_password_hashing_algorithm_systemauth
+        state: Active
+        text: Rule 'set_password_hashing_algorithm_systemauth' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_accounts_maximum_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_maximum_age_login_defs' is set to '365'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_accounts_minimum_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_minimum_age_login_defs' is set to '1'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_accounts_password_warn_age_login_defs
+        state: Active
+        text: Variable 'var_accounts_password_warn_age_login_defs' is set to '7'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_hashing_algorithm
+        state: Active
+        text: Variable 'var_password_hashing_algorithm' is set to 'SHA512'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_hashing_algorithm_pam
+        state: Active
+        text: Variable 'var_password_hashing_algorithm_pam' is set to 'sha512'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_dictcheck
+        state: Active
+        text: Variable 'var_password_pam_dictcheck' is set to '1'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_difok
+        state: Active
+        text: Variable 'var_password_pam_difok' is set to '2'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_maxrepeat
+        state: Active
+        text: Variable 'var_password_pam_maxrepeat' is set to '3'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_maxsequence
+        state: Active
+        text: Variable 'var_password_pam_maxsequence' is set to '3'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_minclass
+        state: Active
+        text: Variable 'var_password_pam_minclass' is set to '4'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_password_pam_minlen
+        state: Active
+        text: Variable 'var_password_pam_minlen' is set to '14'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 1.7
+    title: Strength of password-based authentication
+    objective: Strength of password-based authentication
+    group: controls
+    assessment-requirements:
+      - id: accounts_password_pam_pwhistory_remember_password_auth
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_remember_password_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_password_pam_pwhistory_remember_system_auth
+        state: Active
+        text: Rule 'accounts_password_pam_pwhistory_remember_system_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_password_pam_unix_no_remember
+        state: Active
+        text: Rule 'accounts_password_pam_unix_no_remember' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_password_pam_remember
+        state: Active
+        text: Variable 'var_password_pam_remember' is set to '24'
+        applicability:
+          - rhel9-sl1
+      - id: var_password_pam_remember_control_flag
+        state: Active
+        text: Variable 'var_password_pam_remember_control_flag' is set to 'requisite_or_required'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 1.8
+    title: Public key infrastructure certificates
+    objective: Public key infrastructure certificates
+    group: controls
+    assessment-requirements:
+      - id: sssd_has_trust_anchor
+        state: Active
+        text: Rule 'sssd_has_trust_anchor' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 1.9
+    title: Strength of public key-based authentication
+    objective: Strength of public key-based authentication
+    group: controls
+    assessment-requirements:
+      - id: sssd_ldap_configure_tls_reqcert
+        state: Active
+        text: Rule 'sssd_ldap_configure_tls_reqcert' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sssd_certificate_verification
+        state: Active
+        text: Rule 'sssd_certificate_verification' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sssd_enable_certmap
+        state: Active
+        text: Rule 'sssd_enable_certmap' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: ssh_keys_passphrase_protected
+        state: Active
+        text: Rule 'ssh_keys_passphrase_protected' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: var_sssd_certificate_verification_digest_function
+        state: Active
+        text: Variable 'var_sssd_certificate_verification_digest_function' is set to 'sha512'
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 1.10
+    title: Authenticator feedback
+    objective: Authenticator feedback
+    group: controls
+    assessment-requirements:
+      - id: CR 1.10-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 1.11
+    title: Unsuccessful login attempts
+    objective: Unsuccessful login attempts
+    group: controls
+    assessment-requirements:
+      - id: accounts_passwords_pam_faillock_interval
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_interval' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: account_password_pam_faillock_password_auth
+        state: Active
+        text: Rule 'account_password_pam_faillock_password_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: account_password_pam_faillock_system_auth
+        state: Active
+        text: Rule 'account_password_pam_faillock_system_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_deny' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_passwords_pam_faillock_even_deny_root_or_root_unlock_time
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_even_deny_root_or_root_unlock_time' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_unlock_time' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_deny' is set to '5'
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_passwords_pam_faillock_dir
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_dir' is set to 'run'
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_passwords_pam_faillock_root_unlock_time
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_root_unlock_time' is set to '60'
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_unlock_time' is set to '900'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 1.12
+    title: System use notification
+    objective: System use notification
+    group: controls
+    assessment-requirements:
+      - id: banner_etc_issue
+        state: Active
+        text: Rule 'banner_etc_issue' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: banner_etc_issue_net
+        state: Active
+        text: Rule 'banner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_enable_warning_banner_net
+        state: Active
+        text: Rule 'sshd_enable_warning_banner_net' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: banner_etc_motd
+        state: Active
+        text: Rule 'banner_etc_motd' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_banner_enabled
+        state: Active
+        text: Rule 'dconf_gnome_banner_enabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_login_banner_text
+        state: Active
+        text: Rule 'dconf_gnome_login_banner_text' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: login_banner_text
+        state: Active
+        text: Variable 'login_banner_text' is set to 'cis_default'
+        applicability:
+          - rhel9-sl1
+      - id: remote_login_banner_text
+        state: Active
+        text: Variable 'remote_login_banner_text' is set to 'cis_default'
+        applicability:
+          - rhel9-sl1
+      - id: motd_banner_text
+        state: Active
+        text: Variable 'motd_banner_text' is set to 'cis_default'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 1.14
+    title: Strength of symmetric key-based authentication
+    objective: Strength of symmetric key-based authentication
+    group: controls
+    assessment-requirements:
+      - id: file_owner_etc_chrony_keys
+        state: Active
+        text: Rule 'file_owner_etc_chrony_keys' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: file_groupowner_etc_chrony_keys
+        state: Active
+        text: Rule 'file_groupowner_etc_chrony_keys' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: file_permissions_etc_chrony_keys
+        state: Active
+        text: Rule 'file_permissions_etc_chrony_keys' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.1
+    title: Authorization enforcement
+    objective: Authorization enforcement
+    group: controls
+    assessment-requirements:
+      - id: accounts_umask_etc_bashrc
+        state: Active
+        text: Rule 'accounts_umask_etc_bashrc' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_umask_etc_login_defs
+        state: Active
+        text: Rule 'accounts_umask_etc_login_defs' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: accounts_umask_etc_profile
+        state: Active
+        text: Rule 'accounts_umask_etc_profile' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: audit_rules_immutable
+        state: Active
+        text: Rule 'audit_rules_immutable' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: dir_perms_world_writable_sticky_bits
+        state: Active
+        text: Rule 'dir_perms_world_writable_sticky_bits' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: ensure_pam_wheel_group_empty
+        state: Active
+        text: Rule 'ensure_pam_wheel_group_empty' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_at_allow_exists
+        state: Active
+        text: Rule 'file_at_allow_exists' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_at_deny_not_exist
+        state: Active
+        text: Rule 'file_at_deny_not_exist' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_cron_allow_exists
+        state: Active
+        text: Rule 'file_cron_allow_exists' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_cron_deny_not_exist
+        state: Active
+        text: Rule 'file_cron_deny_not_exist' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_etc_security_opasswd
+        state: Active
+        text: Rule 'file_etc_security_opasswd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_at_allow
+        state: Active
+        text: Rule 'file_groupowner_at_allow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_backup_etc_group
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_allow
+        state: Active
+        text: Rule 'file_groupowner_cron_allow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_d
+        state: Active
+        text: Rule 'file_groupowner_cron_d' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_daily
+        state: Active
+        text: Rule 'file_groupowner_cron_daily' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_hourly
+        state: Active
+        text: Rule 'file_groupowner_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_monthly
+        state: Active
+        text: Rule 'file_groupowner_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_cron_weekly
+        state: Active
+        text: Rule 'file_groupowner_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_crontab
+        state: Active
+        text: Rule 'file_groupowner_crontab' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_group
+        state: Active
+        text: Rule 'file_groupowner_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_gshadow
+        state: Active
+        text: Rule 'file_groupowner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_issue
+        state: Active
+        text: Rule 'file_groupowner_etc_issue' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_issue_net
+        state: Active
+        text: Rule 'file_groupowner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_motd
+        state: Active
+        text: Rule 'file_groupowner_etc_motd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_passwd
+        state: Active
+        text: Rule 'file_groupowner_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_shadow
+        state: Active
+        text: Rule 'file_groupowner_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_etc_shells
+        state: Active
+        text: Rule 'file_groupowner_etc_shells' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_grub2_cfg
+        state: Active
+        text: Rule 'file_groupowner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_sshd_config
+        state: Active
+        text: Rule 'file_groupowner_sshd_config' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupowner_user_cfg
+        state: Active
+        text: Rule 'file_groupowner_user_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupownership_sshd_private_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_groupownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_groupownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_backup_etc_group
+        state: Active
+        text: Rule 'file_owner_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_backup_etc_passwd
+        state: Active
+        text: Rule 'file_owner_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_backup_etc_shadow
+        state: Active
+        text: Rule 'file_owner_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_allow
+        state: Active
+        text: Rule 'file_owner_cron_allow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_d
+        state: Active
+        text: Rule 'file_owner_cron_d' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_daily
+        state: Active
+        text: Rule 'file_owner_cron_daily' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_hourly
+        state: Active
+        text: Rule 'file_owner_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_monthly
+        state: Active
+        text: Rule 'file_owner_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_cron_weekly
+        state: Active
+        text: Rule 'file_owner_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_crontab
+        state: Active
+        text: Rule 'file_owner_crontab' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_group
+        state: Active
+        text: Rule 'file_owner_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_gshadow
+        state: Active
+        text: Rule 'file_owner_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_issue
+        state: Active
+        text: Rule 'file_owner_etc_issue' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_issue_net
+        state: Active
+        text: Rule 'file_owner_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_motd
+        state: Active
+        text: Rule 'file_owner_etc_motd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_passwd
+        state: Active
+        text: Rule 'file_owner_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_shadow
+        state: Active
+        text: Rule 'file_owner_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_etc_shells
+        state: Active
+        text: Rule 'file_owner_etc_shells' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_grub2_cfg
+        state: Active
+        text: Rule 'file_owner_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_sshd_config
+        state: Active
+        text: Rule 'file_owner_sshd_config' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_owner_user_cfg
+        state: Active
+        text: Rule 'file_owner_user_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_ownership_sshd_private_key
+        state: Active
+        text: Rule 'file_ownership_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_ownership_sshd_pub_key
+        state: Active
+        text: Rule 'file_ownership_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_at_allow
+        state: Active
+        text: Rule 'file_permissions_at_allow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_backup_etc_group
+        state: Active
+        text: Rule 'file_permissions_backup_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_backup_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_backup_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_backup_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_backup_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_backup_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_allow
+        state: Active
+        text: Rule 'file_permissions_cron_allow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_d
+        state: Active
+        text: Rule 'file_permissions_cron_d' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_daily
+        state: Active
+        text: Rule 'file_permissions_cron_daily' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_hourly
+        state: Active
+        text: Rule 'file_permissions_cron_hourly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_monthly
+        state: Active
+        text: Rule 'file_permissions_cron_monthly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_cron_weekly
+        state: Active
+        text: Rule 'file_permissions_cron_weekly' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_crontab
+        state: Active
+        text: Rule 'file_permissions_crontab' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_group
+        state: Active
+        text: Rule 'file_permissions_etc_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_gshadow
+        state: Active
+        text: Rule 'file_permissions_etc_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_issue
+        state: Active
+        text: Rule 'file_permissions_etc_issue' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_issue_net
+        state: Active
+        text: Rule 'file_permissions_etc_issue_net' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_motd
+        state: Active
+        text: Rule 'file_permissions_etc_motd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_passwd
+        state: Active
+        text: Rule 'file_permissions_etc_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_shadow
+        state: Active
+        text: Rule 'file_permissions_etc_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_etc_shells
+        state: Active
+        text: Rule 'file_permissions_etc_shells' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_grub2_cfg
+        state: Active
+        text: Rule 'file_permissions_grub2_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_sshd_config
+        state: Active
+        text: Rule 'file_permissions_sshd_config' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_sshd_private_key
+        state: Active
+        text: Rule 'file_permissions_sshd_private_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_sshd_pub_key
+        state: Active
+        text: Rule 'file_permissions_sshd_pub_key' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_unauthorized_world_writable
+        state: Active
+        text: Rule 'file_permissions_unauthorized_world_writable' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_ungroupowned
+        state: Active
+        text: Rule 'file_permissions_ungroupowned' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: file_permissions_user_cfg
+        state: Active
+        text: Rule 'file_permissions_user_cfg' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: grub2_enable_selinux
+        state: Active
+        text: Rule 'grub2_enable_selinux' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: grub2_password
+        state: Active
+        text: Rule 'grub2_password' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_dev_shm_nodev
+        state: Active
+        text: Rule 'mount_option_dev_shm_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_dev_shm_noexec
+        state: Active
+        text: Rule 'mount_option_dev_shm_noexec' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_dev_shm_nosuid
+        state: Active
+        text: Rule 'mount_option_dev_shm_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_home_nodev
+        state: Active
+        text: Rule 'mount_option_home_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_home_nosuid
+        state: Active
+        text: Rule 'mount_option_home_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_tmp_noexec' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_audit_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_audit_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_audit_noexec' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_audit_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_noexec' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_log_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_nodev
+        state: Active
+        text: Rule 'mount_option_var_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_nosuid
+        state: Active
+        text: Rule 'mount_option_var_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_tmp_nodev
+        state: Active
+        text: Rule 'mount_option_var_tmp_nodev' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_var_tmp_noexec' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: mount_option_var_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_var_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: no_files_unowned_by_user
+        state: Active
+        text: Rule 'no_files_unowned_by_user' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: package_libselinux_installed
+        state: Active
+        text: Rule 'package_libselinux_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: package_mcstrans_removed
+        state: Active
+        text: Rule 'package_mcstrans_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: package_setroubleshoot_removed
+        state: Active
+        text: Rule 'package_setroubleshoot_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: rsyslog_filecreatemode
+        state: Active
+        text: Rule 'rsyslog_filecreatemode' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: rsyslog_files_groupownership
+        state: Active
+        text: Rule 'rsyslog_files_groupownership' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: rsyslog_files_ownership
+        state: Active
+        text: Rule 'rsyslog_files_ownership' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: rsyslog_files_permissions
+        state: Active
+        text: Rule 'rsyslog_files_permissions' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: selinux_not_disabled
+        state: Active
+        text: Rule 'selinux_not_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: selinux_policytype
+        state: Active
+        text: Rule 'selinux_policytype' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: selinux_state
+        state: Active
+        text: Rule 'selinux_state' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sshd_limit_user_access
+        state: Active
+        text: Rule 'sshd_limit_user_access' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: use_pam_wheel_group_for_su
+        state: Active
+        text: Rule 'use_pam_wheel_group_for_su' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_accounts_user_umask
+        state: Active
+        text: Variable 'var_accounts_user_umask' is set to '027'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_pam_wheel_group_for_su
+        state: Active
+        text: Variable 'var_pam_wheel_group_for_su' is set to 'cis'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_selinux_policy_name
+        state: Active
+        text: Variable 'var_selinux_policy_name' is set to 'targeted'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: var_selinux_state
+        state: Active
+        text: Variable 'var_selinux_state' is set to 'enforcing'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.1 RE(1+2)
+    title: Authorization enforcement for all users and permission mapping to roles
+    objective: Authorization enforcement for all users and permission mapping to roles
+    group: controls
+    assessment-requirements:
+      - id: selinux_confinement_of_daemons
+        state: Active
+        text: Rule 'selinux_confinement_of_daemons' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sshd_disable_root_login
+        state: Active
+        text: Rule 'sshd_disable_root_login' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sudo_add_use_pty
+        state: Active
+        text: Rule 'sudo_add_use_pty' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sudo_remove_no_authenticate
+        state: Active
+        text: Rule 'sudo_remove_no_authenticate' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sudo_remove_nopasswd
+        state: Active
+        text: Rule 'sudo_remove_nopasswd' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.2
+    title: Wireless use control
+    objective: Wireless use control
+    group: controls
+    assessment-requirements:
+      - id: wireless_disable_in_bios
+        state: Active
+        text: Rule 'wireless_disable_in_bios' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: kernel_module_bluetooth_disabled
+        state: Active
+        text: Rule 'kernel_module_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: wireless_disable_interfaces
+        state: Active
+        text: Rule 'wireless_disable_interfaces' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: HDR 2.4
+    title: Mobile code
+    objective: Mobile code
+    group: controls
+    assessment-requirements:
+      - id: fapolicy_default_deny
+        state: Active
+        text: Rule 'fapolicy_default_deny' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: package_fapolicyd_installed
+        state: Active
+        text: Rule 'package_fapolicyd_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: service_fapolicyd_enabled
+        state: Active
+        text: Rule 'service_fapolicyd_enabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: HDR 2.4 RE(1)
+    title: Mobile code authenticity check
+    objective: Mobile code authenticity check
+    group: controls
+    assessment-requirements:
+      - id: HDR 2.4 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): fapolicy_default_deny (declared by HDR 2.4); package_fapolicyd_installed (declared by HDR 2.4); service_fapolicyd_enabled (declared by HDR 2.4).'
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.5
+    title: Session lock
+    objective: Session lock
+    group: controls
+    assessment-requirements:
+      - id: accounts_tmout
+        state: Active
+        text: Rule 'accounts_tmout' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_screensaver_idle_delay
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_idle_delay' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_screensaver_lock_delay
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_lock_delay' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_screensaver_user_locks
+        state: Active
+        text: Rule 'dconf_gnome_screensaver_user_locks' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_session_idle_user_locks
+        state: Active
+        text: Rule 'dconf_gnome_session_idle_user_locks' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_screensaver_lock_delay
+        state: Active
+        text: Variable 'var_screensaver_lock_delay' is set to '5_seconds'
+        applicability:
+          - rhel9-sl1
+      - id: var_accounts_tmout
+        state: Active
+        text: Variable 'var_accounts_tmout' is set to '15_min'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 2.6
+    title: Remote session termination
+    objective: Remote session termination
+    group: controls
+    assessment-requirements:
+      - id: sshd_set_idle_timeout
+        state: Active
+        text: Rule 'sshd_set_idle_timeout' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sshd_set_keepalive
+        state: Active
+        text: Rule 'sshd_set_keepalive' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: sshd_idle_timeout_value
+        state: Active
+        text: Variable 'sshd_idle_timeout_value' is set to '5_minutes'
+        applicability:
+          - rhel9-sl2
+      - id: var_sshd_set_keepalive
+        state: Active
+        text: Variable 'var_sshd_set_keepalive' is set to '3'
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.8
+    title: Auditable events
+    objective: Auditable events
+    group: controls
+    assessment-requirements:
+      - id: auditd_log_format
+        state: Active
+        text: Rule 'auditd_log_format' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_write_logs
+        state: Active
+        text: Rule 'auditd_write_logs' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_passwords_pam_faillock_audit
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_audit' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: aide_build_database
+        state: Active
+        text: Rule 'aide_build_database' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: aide_periodic_cron_checking
+        state: Active
+        text: Rule 'aide_periodic_cron_checking' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_execution_chacl
+        state: Active
+        text: Rule 'audit_rules_execution_chacl' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_execution_chcon
+        state: Active
+        text: Rule 'audit_rules_execution_chcon' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_execution_setfacl
+        state: Active
+        text: Rule 'audit_rules_execution_setfacl' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_privileged_commands_usermod
+        state: Active
+        text: Rule 'audit_rules_privileged_commands_usermod' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_disk_error_action
+        state: Active
+        text: Rule 'auditd_data_disk_error_action' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_disk_full_action
+        state: Active
+        text: Rule 'auditd_data_disk_full_action' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_action_mail_acct
+        state: Active
+        text: Rule 'auditd_data_retention_action_mail_acct' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_admin_space_left_action
+        state: Active
+        text: Rule 'auditd_data_retention_admin_space_left_action' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_space_left_action
+        state: Active
+        text: Rule 'auditd_data_retention_space_left_action' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: ensure_journald_and_rsyslog_not_active_together
+        state: Active
+        text: Rule 'ensure_journald_and_rsyslog_not_active_together' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: grub2_audit_backlog_limit_argument
+        state: Active
+        text: Rule 'grub2_audit_backlog_limit_argument' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_aide_installed
+        state: Active
+        text: Rule 'package_aide_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: package_audit-libs_installed
+        state: Active
+        text: Rule 'package_audit-libs_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_audit_installed
+        state: Active
+        text: Rule 'package_audit_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_systemd-journal-remote_installed
+        state: Active
+        text: Rule 'package_systemd-journal-remote_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_auditd_enabled
+        state: Active
+        text: Rule 'service_auditd_enabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_systemd-journald_enabled
+        state: Active
+        text: Rule 'service_systemd-journald_enabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: socket_systemd-journal-remote_disabled
+        state: Active
+        text: Rule 'socket_systemd-journal-remote_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_chmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chmod' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_chown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_chown' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fchmod
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmod' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fchmodat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchmodat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchown' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fchownat
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fchownat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fremovexattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_fsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_fsetxattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_lchown
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lchown' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_lremovexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lremovexattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_lsetxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_lsetxattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_removexattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_removexattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_dac_modification_setxattr
+        state: Active
+        text: Rule 'audit_rules_dac_modification_setxattr' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_kernel_module_loading_create
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_create' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_kernel_module_loading_delete
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_delete' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_kernel_module_loading_finit
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_finit' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_kernel_module_loading_init
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_init' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_kernel_module_loading_query
+        state: Active
+        text: Rule 'audit_rules_kernel_module_loading_query' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_login_events_faillock
+        state: Active
+        text: Rule 'audit_rules_login_events_faillock' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_login_events_lastlog
+        state: Active
+        text: Rule 'audit_rules_login_events_lastlog' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_mac_modification
+        state: Active
+        text: Rule 'audit_rules_mac_modification' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_mac_modification_usr_share
+        state: Active
+        text: Rule 'audit_rules_mac_modification_usr_share' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_networkconfig_modification
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_networkconfig_modification_hostname_file
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_hostname_file' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_networkconfig_modification_network_scripts
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_network_scripts' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_networkconfig_modification_networkmanager
+        state: Active
+        text: Rule 'audit_rules_networkconfig_modification_networkmanager' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_privileged_commands
+        state: Active
+        text: Rule 'audit_rules_privileged_commands' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_privileged_commands_kmod
+        state: Active
+        text: Rule 'audit_rules_privileged_commands_kmod' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_session_events_btmp
+        state: Active
+        text: Rule 'audit_rules_session_events_btmp' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_session_events_utmp
+        state: Active
+        text: Rule 'audit_rules_session_events_utmp' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_session_events_wtmp
+        state: Active
+        text: Rule 'audit_rules_session_events_wtmp' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_suid_auid_privilege_function
+        state: Active
+        text: Rule 'audit_rules_suid_auid_privilege_function' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_sysadmin_actions
+        state: Active
+        text: Rule 'audit_rules_sysadmin_actions' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_time_adjtimex
+        state: Active
+        text: Rule 'audit_rules_time_adjtimex' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_time_clock_settime
+        state: Active
+        text: Rule 'audit_rules_time_clock_settime' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_time_settimeofday
+        state: Active
+        text: Rule 'audit_rules_time_settimeofday' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_time_watch_localtime
+        state: Active
+        text: Rule 'audit_rules_time_watch_localtime' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_unsuccessful_file_modification_creat
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_creat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_unsuccessful_file_modification_ftruncate
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_ftruncate' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_unsuccessful_file_modification_open
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_open' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_unsuccessful_file_modification_openat
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_openat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_unsuccessful_file_modification_truncate
+        state: Active
+        text: Rule 'audit_rules_unsuccessful_file_modification_truncate' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_group
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_group' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_gshadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_gshadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_nsswitch_conf
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_nsswitch_conf' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_opasswd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_opasswd' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_pam_conf
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_pam_conf' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_pamd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_pamd' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_passwd
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_passwd' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_usergroup_modification_shadow
+        state: Active
+        text: Rule 'audit_rules_usergroup_modification_shadow' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: chronyd_specify_remote_server
+        state: Active
+        text: Rule 'chronyd_specify_remote_server' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: directory_permissions_var_log_audit
+        state: Active
+        text: Rule 'directory_permissions_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: file_groupownership_audit_binaries
+        state: Active
+        text: Rule 'file_groupownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: file_ownership_var_log_audit_stig
+        state: Active
+        text: Rule 'file_ownership_var_log_audit_stig' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: file_permissions_audit_binaries
+        state: Active
+        text: Rule 'file_permissions_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: journald_storage
+        state: Active
+        text: Rule 'journald_storage' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_chrony_installed
+        state: Active
+        text: Rule 'package_chrony_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_set_loglevel_verbose
+        state: Active
+        text: Rule 'sshd_set_loglevel_verbose' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_set_max_auth_tries
+        state: Active
+        text: Rule 'sshd_set_max_auth_tries' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sudo_custom_logfile
+        state: Active
+        text: Rule 'sudo_custom_logfile' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_log_martians' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_log_martians' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_file_deletion_events_rename
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_rename' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_file_deletion_events_renameat
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_renameat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_file_deletion_events_unlink
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_unlink' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_file_deletion_events_unlinkat
+        state: Active
+        text: Rule 'audit_rules_file_deletion_events_unlinkat' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_rules_media_export
+        state: Active
+        text: Rule 'audit_rules_media_export' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: audit_sudo_log_events
+        state: Active
+        text: Rule 'audit_sudo_log_events' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: file_permissions_audit_configuration
+        state: Active
+        text: Rule 'file_permissions_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: grub2_audit_argument
+        state: Active
+        text: Rule 'grub2_audit_argument' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_max_auth_tries_value
+        state: Active
+        text: Variable 'sshd_max_auth_tries_value' is set to '4'
+        applicability:
+          - rhel9-sl1
+      - id: var_multiple_time_servers
+        state: Active
+        text: Variable 'var_multiple_time_servers' is set to 'rhel'
+        applicability:
+          - rhel9-sl1
+      - id: var_audit_backlog_limit
+        state: Active
+        text: Variable 'var_audit_backlog_limit' is set to '8192'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_action_mail_acct
+        state: Active
+        text: Variable 'var_auditd_action_mail_acct' is set to 'root'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_admin_space_left_action
+        state: Active
+        text: Variable 'var_auditd_admin_space_left_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_space_left_action
+        state: Active
+        text: Variable 'var_auditd_space_left_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 2.9
+    title: Audit storage capacity
+    objective: Audit storage capacity
+    group: controls
+    assessment-requirements:
+      - id: auditd_data_retention_num_logs
+        state: Active
+        text: Rule 'auditd_data_retention_num_logs' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_space_left
+        state: Active
+        text: Rule 'auditd_data_retention_space_left' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_max_log_file
+        state: Active
+        text: Rule 'auditd_data_retention_max_log_file' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: auditd_data_retention_max_log_file_action
+        state: Active
+        text: Rule 'auditd_data_retention_max_log_file_action' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: journald_compress
+        state: Active
+        text: Rule 'journald_compress' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_num_logs
+        state: Active
+        text: Variable 'var_auditd_num_logs' is set to '5'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_max_log_file
+        state: Active
+        text: Variable 'var_auditd_max_log_file' is set to '6'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_max_log_file_action
+        state: Active
+        text: Variable 'var_auditd_max_log_file_action' is set to 'rotate'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 2.10
+    title: Response to audit processing failures
+    objective: Response to audit processing failures
+    group: controls
+    assessment-requirements:
+      - id: package_postfix_installed
+        state: Active
+        text: Rule 'package_postfix_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_disk_error_action
+        state: Active
+        text: Variable 'var_auditd_disk_error_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-sl1
+      - id: var_auditd_disk_full_action
+        state: Active
+        text: Variable 'var_auditd_disk_full_action' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 2.11
+    title: Timestamps
+    objective: Timestamps
+    group: controls
+    assessment-requirements:
+      - id: CR 2.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 2.11 RE(1)
+    title: Time synchronization
+    objective: Time synchronization
+    group: controls
+    assessment-requirements:
+      - id: service_chronyd_enabled
+        state: Active
+        text: Rule 'service_chronyd_enabled' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 2.12
+    title: Non-repudiation
+    objective: Non-repudiation
+    group: controls
+    assessment-requirements:
+      - id: audit_immutable_login_uids
+        state: Active
+        text: Rule 'audit_immutable_login_uids' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: HDR 2.13
+    title: Use of physical diagnostic and test interfaces
+    objective: Use of physical diagnostic and test interfaces
+    group: controls
+    assessment-requirements:
+      - id: configure_usbguard_auditbackend
+        state: Active
+        text: Rule 'configure_usbguard_auditbackend' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: package_usbguard_installed
+        state: Active
+        text: Rule 'package_usbguard_installed' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: service_usbguard_enabled
+        state: Active
+        text: Rule 'service_usbguard_enabled' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: usbguard_generate_policy
+        state: Active
+        text: Rule 'usbguard_generate_policy' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 3.1
+    title: Communication integrity
+    objective: Communication integrity
+    group: controls
+    assessment-requirements:
+      - id: configure_openssl_tls_crypto_policy
+        state: Active
+        text: Rule 'configure_openssl_tls_crypto_policy' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sshd_include_crypto_policy
+        state: Active
+        text: Rule 'sshd_include_crypto_policy' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sshd_use_strong_macs
+        state: Active
+        text: Rule 'sshd_use_strong_macs' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sssd_ldap_start_tls
+        state: Active
+        text: Rule 'sssd_ldap_start_tls' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: configure_custom_crypto_policy_cis
+        state: Active
+        text: Rule 'configure_custom_crypto_policy_cis' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sshd_strong_macs
+        state: Active
+        text: Variable 'sshd_strong_macs' is set to 'stig_rhel9'
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 3.1 RE(1)
+    title: Communication authentication
+    objective: Communication authentication
+    group: controls
+    assessment-requirements:
+      - id: CR 3.1 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_openssl_tls_crypto_policy (declared by CR 3.1); sshd_include_crypto_policy (declared by CR 3.1); sshd_use_strong_macs (declared by CR 3.1); sssd_ldap_start_tls (declared by CR 3.1); configure_custom_crypto_policy_cis (declared by CR 3.1).'
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: HDR 3.2
+    title: Protection from malicious code
+    objective: Protection from malicious code
+    group: controls
+    assessment-requirements:
+      - id: service_autofs_disabled
+        state: Active
+        text: Rule 'service_autofs_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: HDR 3.2 RE(1)
+    title: Report version of code protection
+    objective: Report version of code protection
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.2 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): kernel_module_usb-storage_disabled (declared by CR 1.2); service_autofs_disabled (declared by HDR 3.2).'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: CR 3.3
+    title: Security functionality verification
+    objective: Security functionality verification
+    group: controls
+    assessment-requirements:
+      - id: package_openscap-scanner_installed
+        state: Active
+        text: Rule 'package_openscap-scanner_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_scap-security-guide_installed
+        state: Active
+        text: Rule 'package_scap-security-guide_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 3.4
+    title: Software and information integrity
+    objective: Software and information integrity
+    group: controls
+    assessment-requirements:
+      - id: package_cron_installed
+        state: Active
+        text: Rule 'package_cron_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: rpm_verify_hashes
+        state: Active
+        text: Rule 'rpm_verify_hashes' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: aide_use_fips_hashes
+        state: Active
+        text: Rule 'aide_use_fips_hashes' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: aide_verify_acls
+        state: Active
+        text: Rule 'aide_verify_acls' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: aide_verify_ext_attributes
+        state: Active
+        text: Rule 'aide_verify_ext_attributes' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 3.4 RE(1)
+    title: Authenticity of software and information
+    objective: Authenticity of software and information
+    group: controls
+    assessment-requirements:
+      - id: ensure_gpgcheck_local_packages
+        state: Active
+        text: Rule 'ensure_gpgcheck_local_packages' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 3.5
+    title: Input validation
+    objective: Input validation
+    group: controls
+    assessment-requirements:
+      - id: CR 3.5-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 3.6
+    title: Deterministic output
+    objective: Deterministic output
+    group: controls
+    assessment-requirements:
+      - id: CR 3.6-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): service_systemd-journald_enabled (declared by CR 2.8).'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 3.7
+    title: Error handling
+    objective: Error handling
+    group: controls
+    assessment-requirements:
+      - id: sysctl_kernel_dmesg_restrict
+        state: Active
+        text: Rule 'sysctl_kernel_dmesg_restrict' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_kernel_kptr_restrict
+        state: Active
+        text: Rule 'sysctl_kernel_kptr_restrict' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_passwords_pam_faillock_silent
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_silent' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 3.8
+    title: Session integrity
+    objective: Session integrity
+    group: controls
+    assessment-requirements:
+      - id: CR 3.8-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: CR 3.9
+    title: Protection of audit information
+    objective: Protection of audit information
+    group: controls
+    assessment-requirements:
+      - id: aide_check_audit_tools
+        state: Active
+        text: Rule 'aide_check_audit_tools' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: file_group_ownership_var_log_audit
+        state: Active
+        text: Rule 'file_group_ownership_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: file_permissions_var_log_audit
+        state: Active
+        text: Rule 'file_permissions_var_log_audit' MUST be verified
+        applicability:
+          - rhel9-sl2
+      - id: file_groupownership_audit_configuration
+        state: Active
+        text: Rule 'file_groupownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-sl2
+          - rhel9-sl1
+      - id: file_ownership_audit_binaries
+        state: Active
+        text: Rule 'file_ownership_audit_binaries' MUST be verified
+        applicability:
+          - rhel9-sl2
+          - rhel9-sl1
+      - id: file_ownership_audit_configuration
+        state: Active
+        text: Rule 'file_ownership_audit_configuration' MUST be verified
+        applicability:
+          - rhel9-sl2
+          - rhel9-sl1
+    state: Active
+  - id: HDR 3.10
+    title: Support for updates
+    objective: Support for updates
+    group: controls
+    assessment-requirements:
+      - id: ensure_gpgcheck_globally_activated
+        state: Active
+        text: Rule 'ensure_gpgcheck_globally_activated' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: ensure_gpgcheck_never_disabled
+        state: Active
+        text: Rule 'ensure_gpgcheck_never_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: ensure_redhat_gpgkey_installed
+        state: Active
+        text: Rule 'ensure_redhat_gpgkey_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: HDR 3.10 RE(1)
+    title: Update authenticity and integrity
+    objective: Update authenticity and integrity
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.10 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): ensure_gpgcheck_globally_activated (declared by HDR 3.10); ensure_gpgcheck_never_disabled (declared by HDR 3.10); ensure_redhat_gpgkey_installed (declared by HDR 3.10).'
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: HDR 3.11
+    title: Physical tamper resistance and detection
+    objective: Physical tamper resistance and detection
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.11-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: HDR 3.12
+    title: Provisioning product supplier roots of trust
+    objective: Provisioning product supplier roots of trust
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.12-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: HDR 3.13
+    title: Provisioning asset owner roots of trust
+    objective: Provisioning asset owner roots of trust
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.13-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): accounts_minimum_age_login_defs (declared by CR 1.5); accounts_password_all_shadowed (declared by CR 1.5); accounts_password_last_change_is_in_past (declared by CR 1.5); accounts_password_pam_dictcheck (declared by CR 1.5); accounts_password_pam_difok (declared by CR 1.5); accounts_password_pam_enforce_root (declared by CR 1.5); accounts_password_pam_maxrepeat (declared by CR 1.5); accounts_password_pam_maxsequence (declared by CR 1.5); accounts_password_pam_minclass (declared by CR 1.5); accounts_password_pam_minlen (declared by CR 1.5); accounts_password_pam_pwhistory_enforce_for_root (declared by CR 1.5); accounts_password_set_min_life_existing (declared by CR 1.5); and 8 more.'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: HDR 3.14
+    title: Integrity of the boot process
+    objective: Integrity of the boot process
+    group: controls
+    assessment-requirements:
+      - id: kernel_config_module_sig
+        state: Active
+        text: Rule 'kernel_config_module_sig' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: HDR 3.14 RE(1)
+    title: Authenticity of the boot process
+    objective: Authenticity of the boot process
+    group: controls
+    assessment-requirements:
+      - id: HDR 3.14 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): kernel_config_module_sig (declared by HDR 3.14).'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: CR 4.1
+    title: Information confidentiality
+    objective: Information confidentiality
+    group: controls
+    assessment-requirements:
+      - id: sshd_use_approved_ciphers
+        state: Active
+        text: Rule 'sshd_use_approved_ciphers' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: encrypt_partitions
+        state: Active
+        text: Rule 'encrypt_partitions' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_approved_ciphers
+        state: Active
+        text: Variable 'sshd_approved_ciphers' is set to 'cis_rhel9'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 4.2
+    title: Information persistence
+    objective: Information persistence
+    group: controls
+    assessment-requirements:
+      - id: CR 4.2-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: CR 4.3
+    title: Use of cryptography
+    objective: Use of cryptography
+    group: controls
+    assessment-requirements:
+      - id: sshd_use_strong_kex
+        state: Active
+        text: Rule 'sshd_use_strong_kex' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: configure_kerberos_crypto_policy
+        state: Active
+        text: Rule 'configure_kerberos_crypto_policy' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 5.1
+    title: Network segmentation
+    objective: Network segmentation
+    group: controls
+    assessment-requirements:
+      - id: configure_firewalld_ports
+        state: Active
+        text: Rule 'configure_firewalld_ports' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: configured_firewalld_default_deny
+        state: Active
+        text: Rule 'configured_firewalld_default_deny' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: set_firewalld_default_zone
+        state: Active
+        text: Rule 'set_firewalld_default_zone' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: firewalld_loopback_traffic_trusted
+        state: Active
+        text: Rule 'firewalld_loopback_traffic_trusted' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: firewalld_loopback_traffic_restricted
+        state: Active
+        text: Rule 'firewalld_loopback_traffic_restricted' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_firewalld_installed
+        state: Active
+        text: Rule 'package_firewalld_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_firewalld_enabled
+        state: Active
+        text: Rule 'service_firewalld_enabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 6.1
+    title: Audit log accessibility
+    objective: Audit log accessibility
+    group: controls
+    assessment-requirements:
+      - id: CR 6.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): audit_rules_immutable (declared by CR 2.1); file_groupownership_audit_configuration (declared by CR 3.9); file_ownership_audit_binaries (declared by CR 3.9); file_ownership_audit_configuration (declared by CR 3.9).'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 6.2
+    title: Continuous monitoring
+    objective: Continuous monitoring
+    group: controls
+    assessment-requirements:
+      - id: service_systemd-journal-upload_enabled
+        state: Active
+        text: Rule 'service_systemd-journal-upload_enabled' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 7.1
+    title: Denial of service protection
+    objective: Denial of service protection
+    group: controls
+    assessment-requirements:
+      - id: sysctl_net_ipv4_tcp_invalid_ratelimit
+        state: Active
+        text: Rule 'sysctl_net_ipv4_tcp_invalid_ratelimit' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+      - id: sysctl_net_ipv4_tcp_syncookies
+        state: Active
+        text: Rule 'sysctl_net_ipv4_tcp_syncookies' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 7.1 RE(1)
+    title: Manage communication load from component
+    objective: Manage communication load from component
+    group: controls
+    assessment-requirements:
+      - id: sshd_set_maxstartups
+        state: Active
+        text: Rule 'sshd_set_maxstartups' MUST be verified
+        applicability:
+          - rhel9-sl2
+    state: Active
+  - id: CR 7.2
+    title: Resource management
+    objective: Resource management
+    group: controls
+    assessment-requirements:
+      - id: sshd_set_max_sessions
+        state: Active
+        text: Rule 'sshd_set_max_sessions' MUST be verified
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 7.3
+    title: Control system backup
+    objective: Control system backup
+    group: controls
+    assessment-requirements:
+      - id: configure_user_data_backups
+        state: Active
+        text: Rule 'configure_user_data_backups' MUST be verified
+        applicability:
+          - rhel9-sl1
+          - rhel9-sl2
+    state: Active
+  - id: CR 7.3 RE(1)
+    title: Backup integrity verification
+    objective: Backup integrity verification
+    group: controls
+    assessment-requirements:
+      - id: CR 7.3 RE(1)-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_user_data_backups (declared by CR 7.3).'
+        applicability:
+          - rhel9-sl2
+    state: Draft
+  - id: CR 7.4
+    title: Control system recovery and reconstitution
+    objective: Control system recovery and reconstitution
+    group: controls
+    assessment-requirements:
+      - id: CR 7.4-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl1
+    state: Draft
+  - id: CR 7.6
+    title: Network and security configuration settings
+    objective: Network and security configuration settings
+    group: controls
+    assessment-requirements:
+      - id: kernel_config_stackprotector_strong
+        state: Active
+        text: Rule 'kernel_config_stackprotector_strong' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_password_pam_modules_in_authselect_profile
+        state: Active
+        text: Rule 'accounts_password_pam_modules_in_authselect_profile' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: accounts_user_interactive_home_directory_exists
+        state: Active
+        text: Rule 'accounts_user_interactive_home_directory_exists' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: banner_etc_issue_cis
+        state: Active
+        text: Rule 'banner_etc_issue_cis' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: banner_etc_issue_net_cis
+        state: Active
+        text: Rule 'banner_etc_issue_net_cis' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: banner_etc_motd_cis
+        state: Active
+        text: Rule 'banner_etc_motd_cis' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: coredump_disable_backtraces
+        state: Active
+        text: Rule 'coredump_disable_backtraces' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: chronyd_run_as_chrony_user
+        state: Active
+        text: Rule 'chronyd_run_as_chrony_user' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: coredump_disable_storage
+        state: Active
+        text: Rule 'coredump_disable_storage' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_db_up_to_date
+        state: Active
+        text: Rule 'dconf_db_up_to_date' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: dconf_gnome_disable_user_list
+        state: Active
+        text: Rule 'dconf_gnome_disable_user_list' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: disable_host_auth
+        state: Active
+        text: Rule 'disable_host_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: enable_authselect
+        state: Active
+        text: Rule 'enable_authselect' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: file_permissions_home_directories
+        state: Active
+        text: Rule 'file_permissions_home_directories' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: no_empty_passwords
+        state: Active
+        text: Rule 'no_empty_passwords' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_pam_pwquality_installed
+        state: Active
+        text: Rule 'package_pam_pwquality_installed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_rsync_removed
+        state: Active
+        text: Rule 'package_rsync_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_samba_removed
+        state: Active
+        text: Rule 'package_samba_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_squid_removed
+        state: Active
+        text: Rule 'package_squid_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: partition_for_tmp
+        state: Active
+        text: Rule 'partition_for_tmp' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: partition_for_var_log
+        state: Active
+        text: Rule 'partition_for_var_log' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_nfs_disabled
+        state: Active
+        text: Rule 'service_nfs_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_rpcbind_disabled
+        state: Active
+        text: Rule 'service_rpcbind_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_disable_gssapi_auth
+        state: Active
+        text: Rule 'sshd_disable_gssapi_auth' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sshd_set_login_grace_time
+        state: Active
+        text: Rule 'sshd_set_login_grace_time' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_kernel_randomize_va_space
+        state: Active
+        text: Rule 'sysctl_kernel_randomize_va_space' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_kernel_yama_ptrace_scope
+        state: Active
+        text: Rule 'sysctl_kernel_yama_ptrace_scope' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_rp_filter' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_secure_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_send_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_rp_filter' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_secure_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_send_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_ip_forward
+        state: Active
+        text: Rule 'sysctl_net_ipv4_ip_forward' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_ra' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_forwarding
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_forwarding' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_ra' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: cis_banner_text
+        state: Active
+        text: Variable 'cis_banner_text' is set to 'cis'
+        applicability:
+          - rhel9-sl1
+      - id: dconf_login_banner_contents
+        state: Active
+        text: Variable 'dconf_login_banner_contents' is set to 'cis_default'
+        applicability:
+          - rhel9-sl1
+      - id: dconf_login_banner_text
+        state: Active
+        text: Variable 'dconf_login_banner_text' is set to 'cis_banners'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_log_martians_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_log_martians_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_rp_filter_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_rp_filter_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_all_secure_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_all_secure_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_log_martians_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_log_martians_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_rp_filter_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_rp_filter_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_conf_default_secure_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_conf_default_secure_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value
+        state: Active
+        text: Variable 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses_value' is set to 'enabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_ra_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_ra_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_all_forwarding_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_all_forwarding_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_ra_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_ra_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_redirects_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_redirects_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: sysctl_net_ipv6_conf_default_accept_source_route_value
+        state: Active
+        text: Variable 'sysctl_net_ipv6_conf_default_accept_source_route_value' is set to 'disabled'
+        applicability:
+          - rhel9-sl1
+      - id: var_authselect_profile
+        state: Active
+        text: Variable 'var_authselect_profile' is set to 'sssd'
+        applicability:
+          - rhel9-sl1
+      - id: var_sshd_set_login_grace_time
+        state: Active
+        text: Variable 'var_sshd_set_login_grace_time' is set to '60'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 7.7
+    title: Least functionality
+    objective: Least functionality
+    group: controls
+    assessment-requirements:
+      - id: package_ftp_removed
+        state: Active
+        text: Rule 'package_ftp_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_telnet-server_removed
+        state: Active
+        text: Rule 'package_telnet-server_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_telnet_removed
+        state: Active
+        text: Rule 'package_telnet_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_tftp-server_removed
+        state: Active
+        text: Rule 'package_tftp-server_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_tftp_removed
+        state: Active
+        text: Rule 'package_tftp_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: package_vsftpd_removed
+        state: Active
+        text: Rule 'package_vsftpd_removed' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: has_nonlocal_mta
+        state: Active
+        text: Rule 'has_nonlocal_mta' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: postfix_network_listening_disabled
+        state: Active
+        text: Rule 'postfix_network_listening_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_bluetooth_disabled
+        state: Active
+        text: Rule 'service_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_cups_disabled
+        state: Active
+        text: Rule 'service_cups_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: grub2_systemd_debug-shell_argument_absent
+        state: Active
+        text: Rule 'grub2_systemd_debug-shell_argument_absent' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: service_avahi-daemon_disabled
+        state: Active
+        text: Rule 'service_avahi-daemon_disabled' MUST be verified
+        applicability:
+          - rhel9-sl1
+      - id: var_postfix_inet_interfaces
+        state: Active
+        text: Variable 'var_postfix_inet_interfaces' is set to 'loopback-only'
+        applicability:
+          - rhel9-sl1
+    state: Active
+  - id: CR 7.8
+    title: Control system component inventory
+    objective: Control system component inventory
+    group: controls
+    assessment-requirements:
+      - id: CR 7.8-no-automated-check
+        state: Active
+        text: 'This control has no automated checks. ComplianceAsCode status: pending. Manual assessment required.'
+        applicability:
+          - rhel9-sl2
+    state: Draft

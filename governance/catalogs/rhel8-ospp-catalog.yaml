@@ -1,0 +1,2374 @@
+metadata:
+  id: rhel8-ospp
+  type: ControlCatalog
+  gemara-version: 1.2.0
+  description: "Combined ControlCatalog for the 'ospp' profile on RHEL8: ospp-rhel8, plus 110 rule(s) outside those control files. Requirement ids are unique per catalog, as complyctl requires."
+  author:
+    id: complianceascode
+    name: ComplianceAsCode Project
+    type: Software
+    uri: https://github.com/ComplianceAsCode/content
+  version: '4.3'
+  date: '2026-12-16T01:20:59Z'
+  applicability-groups:
+    - id: rhel8-base
+      title: RHEL8 Base Baseline
+      description: Protection Profile for General Purpose Operating Systems Base level for RHEL8
+    - id: rhel8-all
+      title: RHEL8 (all rules)
+      description: All ComplianceAsCode rules for RHEL8
+title: Protection Profile for General Purpose Operating Systems
+groups:
+  - id: controls
+    title: Protection Profile for General Purpose Operating Systems
+    description: Protection Profile for General Purpose Operating Systems controls
+  - id: rules
+    title: Rules
+    description: Rules selected outside the backing control files
+controls:
+  - id: AGD_OPE.1
+    title: Operational User Guidance
+    objective: Operational User Guidance
+    group: controls
+    assessment-requirements:
+      - id: package_openscap-scanner_installed
+        state: Active
+        text: Rule 'package_openscap-scanner_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_scap-security-guide_installed
+        state: Active
+        text: Rule 'package_scap-security-guide_installed' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: AGD_PRE.1
+    title: Preparative Procedures
+    objective: Preparative Procedures
+    group: controls
+    assessment-requirements:
+      - id: AGD_PRE.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_openscap-scanner_installed (declared by AGD_OPE.1); package_scap-security-guide_installed (declared by AGD_OPE.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FAU_GEN.1
+    title: Audit Data Generation (Refined)
+    objective: Audit Data Generation (Refined)
+    group: controls
+    assessment-requirements:
+      - id: auditd_data_retention_flush
+        state: Active
+        text: Rule 'auditd_data_retention_flush' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: auditd_freq
+        state: Active
+        text: Rule 'auditd_freq' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: grub2_audit_argument
+        state: Active
+        text: Rule 'grub2_audit_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_audit_installed
+        state: Active
+        text: Rule 'package_audit_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_basic_configuration
+        state: Active
+        text: Rule 'audit_basic_configuration' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_auditd_enabled
+        state: Active
+        text: Rule 'service_auditd_enabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sshd_disable_root_login
+        state: Active
+        text: Rule 'sshd_disable_root_login' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_audit_argument
+        state: Active
+        text: Rule 'zipl_audit_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_auditd_flush
+        state: Active
+        text: Variable 'var_auditd_flush' is set to 'incremental_async'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FAU_GEN.1.1
+    title: Audit Data Generation - Event Types to be Audited
+    objective: Audit Data Generation - Event Types to be Audited
+    group: controls
+    assessment-requirements:
+      - id: audit_access_failed
+        state: Active
+        text: Rule 'audit_access_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_access_failed_aarch64
+        state: Active
+        text: Rule 'audit_access_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_access_failed_ppc64le
+        state: Active
+        text: Rule 'audit_access_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_access_success
+        state: Active
+        text: Rule 'audit_access_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_access_success_aarch64
+        state: Active
+        text: Rule 'audit_access_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_access_success_ppc64le
+        state: Active
+        text: Rule 'audit_access_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_failed
+        state: Active
+        text: Rule 'audit_create_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_failed_aarch64
+        state: Active
+        text: Rule 'audit_create_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_failed_ppc64le
+        state: Active
+        text: Rule 'audit_create_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_success
+        state: Active
+        text: Rule 'audit_create_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_success_aarch64
+        state: Active
+        text: Rule 'audit_create_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_create_success_ppc64le
+        state: Active
+        text: Rule 'audit_create_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_failed
+        state: Active
+        text: Rule 'audit_delete_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_failed_aarch64
+        state: Active
+        text: Rule 'audit_delete_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_failed_ppc64le
+        state: Active
+        text: Rule 'audit_delete_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_success
+        state: Active
+        text: Rule 'audit_delete_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_success_aarch64
+        state: Active
+        text: Rule 'audit_delete_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_delete_success_ppc64le
+        state: Active
+        text: Rule 'audit_delete_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_failed
+        state: Active
+        text: Rule 'audit_modify_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_failed_aarch64
+        state: Active
+        text: Rule 'audit_modify_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_failed_ppc64le
+        state: Active
+        text: Rule 'audit_modify_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_success
+        state: Active
+        text: Rule 'audit_modify_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_success_aarch64
+        state: Active
+        text: Rule 'audit_modify_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_modify_success_ppc64le
+        state: Active
+        text: Rule 'audit_modify_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_module_load
+        state: Active
+        text: Rule 'audit_module_load' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_module_load_ppc64le
+        state: Active
+        text: Rule 'audit_module_load_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_ospp_general
+        state: Active
+        text: Rule 'audit_ospp_general' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_ospp_general_aarch64
+        state: Active
+        text: Rule 'audit_ospp_general_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_ospp_general_ppc64le
+        state: Active
+        text: Rule 'audit_ospp_general_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_failed
+        state: Active
+        text: Rule 'audit_owner_change_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_failed_aarch64
+        state: Active
+        text: Rule 'audit_owner_change_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_failed_ppc64le
+        state: Active
+        text: Rule 'audit_owner_change_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_success
+        state: Active
+        text: Rule 'audit_owner_change_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_success_aarch64
+        state: Active
+        text: Rule 'audit_owner_change_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_owner_change_success_ppc64le
+        state: Active
+        text: Rule 'audit_owner_change_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_failed
+        state: Active
+        text: Rule 'audit_perm_change_failed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_failed_aarch64
+        state: Active
+        text: Rule 'audit_perm_change_failed_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_failed_ppc64le
+        state: Active
+        text: Rule 'audit_perm_change_failed_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_success
+        state: Active
+        text: Rule 'audit_perm_change_success' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_success_aarch64
+        state: Active
+        text: Rule 'audit_perm_change_success_aarch64' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_perm_change_success_ppc64le
+        state: Active
+        text: Rule 'audit_perm_change_success_ppc64le' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FAU_GEN.1.2
+    title: Audit Data Generation - Audit Event Format
+    objective: Audit Data Generation - Audit Event Format
+    group: controls
+    assessment-requirements:
+      - id: auditd_log_format
+        state: Active
+        text: Rule 'auditd_log_format' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: auditd_name_format
+        state: Active
+        text: Rule 'auditd_name_format' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: audit_immutable_login_uids
+        state: Active
+        text: Rule 'audit_immutable_login_uids' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: disable_ctrlaltdel_burstaction
+        state: Active
+        text: Rule 'disable_ctrlaltdel_burstaction' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: disable_ctrlaltdel_reboot
+        state: Active
+        text: Rule 'disable_ctrlaltdel_reboot' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FAU_STG.1
+    title: Protected audit trail storage
+    objective: Protected audit trail storage
+    group: controls
+    assessment-requirements:
+      - id: grub2_audit_backlog_limit_argument
+        state: Active
+        text: Rule 'grub2_audit_backlog_limit_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_audit_backlog_limit_argument
+        state: Active
+        text: Rule 'zipl_audit_backlog_limit_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_audit_backlog_limit
+        state: Active
+        text: Variable 'var_audit_backlog_limit' is set to '8192'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_CKM.1
+    title: Cryptographic Key Generation
+    objective: Cryptographic Key Generation
+    group: controls
+    assessment-requirements:
+      - id: configure_crypto_policy
+        state: Active
+        text: Rule 'configure_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_crypto-policies_installed
+        state: Active
+        text: Rule 'package_crypto-policies_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: enable_fips_mode
+        state: Active
+        text: Rule 'enable_fips_mode' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: configure_openssl_crypto_policy
+        state: Active
+        text: Rule 'configure_openssl_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_system_crypto_policy
+        state: Active
+        text: Variable 'var_system_crypto_policy' is set to 'fips_ospp'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_CKM.1.1
+    title: Cryptographic Key Generation - asymmetric cryptographic
+    objective: Cryptographic Key Generation - asymmetric cryptographic
+    group: controls
+    assessment-requirements:
+      - id: FCS_CKM.1.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_CKM.2
+    title: Cryptographic Key Establishment
+    objective: Cryptographic Key Establishment
+    group: controls
+    assessment-requirements:
+      - id: FCS_CKM.2-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_COP.1/ENCRYPT
+    title: Cryptographic Operation - Encryption/Decryption
+    objective: Cryptographic Operation - Encryption/Decryption
+    group: controls
+    assessment-requirements:
+      - id: FCS_COP.1/ENCRYPT-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_COP.1/HASH
+    title: Cryptographic Operation - Hashing
+    objective: Cryptographic Operation - Hashing
+    group: controls
+    assessment-requirements:
+      - id: FCS_COP.1/HASH-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_COP.1/SIGN
+    title: Cryptographic Operation - Signing
+    objective: Cryptographic Operation - Signing
+    group: controls
+    assessment-requirements:
+      - id: FCS_COP.1/SIGN-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_COP.1/KEYHMAC
+    title: Keyed-Hash Message Authentication
+    objective: Keyed-Hash Message Authentication
+    group: controls
+    assessment-requirements:
+      - id: FCS_COP.1/KEYHMAC-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_RBG_EXT.1
+    title: Random Bit Generation
+    objective: Random Bit Generation
+    group: controls
+    assessment-requirements:
+      - id: enable_dracut_fips_module
+        state: Active
+        text: Rule 'enable_dracut_fips_module' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_RBG_EXT.1.1
+    title: Random Bit Generation - deterministic random bit generation
+    objective: Random Bit Generation - deterministic random bit generation
+    group: controls
+    assessment-requirements:
+      - id: FCS_RBG_EXT.1.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): enable_dracut_fips_module (declared by FCS_RBG_EXT.1); enable_fips_mode (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_RBG_EXT.1.2
+    title: Random Bit Generation - entropy source
+    objective: Random Bit Generation - entropy source
+    group: controls
+    assessment-requirements:
+      - id: FCS_RBG_EXT.1.2-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): enable_dracut_fips_module (declared by FCS_RBG_EXT.1); enable_fips_mode (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_SSHC_EXT.1
+    title: SSH Client Protocol
+    objective: SSH Client Protocol
+    group: controls
+    assessment-requirements:
+      - id: package_openssh-clients_installed
+        state: Active
+        text: Rule 'package_openssh-clients_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: configure_ssh_crypto_policy
+        state: Active
+        text: Rule 'configure_ssh_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_SSHS_EXT.1
+    title: SSH Server Protocol
+    objective: SSH Server Protocol
+    group: controls
+    assessment-requirements:
+      - id: package_openssh-server_installed
+        state: Active
+        text: Rule 'package_openssh-server_installed' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_SSH_EXT.1
+    title: SSH Protocol
+    objective: SSH Protocol
+    group: controls
+    assessment-requirements:
+      - id: sshd_use_directory_configuration
+        state: Active
+        text: Rule 'sshd_use_directory_configuration' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_SSH_EXT.1.2
+    title: SSH Protocol - Authentication Methods
+    objective: SSH Protocol - Authentication Methods
+    group: controls
+    assessment-requirements:
+      - id: sshd_disable_gssapi_auth
+        state: Active
+        text: Rule 'sshd_disable_gssapi_auth' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sshd_disable_kerb_auth
+        state: Active
+        text: Rule 'sshd_disable_kerb_auth' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_SSH_EXT.1.8
+    title: SSH Protocol - Session
+    objective: SSH Protocol - Session
+    group: controls
+    assessment-requirements:
+      - id: ssh_client_rekey_limit
+        state: Active
+        text: Rule 'ssh_client_rekey_limit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sshd_rekey_limit
+        state: Active
+        text: Rule 'sshd_rekey_limit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_ssh_client_rekey_limit_size
+        state: Active
+        text: Variable 'var_ssh_client_rekey_limit_size' is set to '1G'
+        applicability:
+          - rhel8-base
+      - id: var_ssh_client_rekey_limit_time
+        state: Active
+        text: Variable 'var_ssh_client_rekey_limit_time' is set to '1hour'
+        applicability:
+          - rhel8-base
+      - id: var_rekey_limit_size
+        state: Active
+        text: Variable 'var_rekey_limit_size' is set to '1G'
+        applicability:
+          - rhel8-base
+      - id: var_rekey_limit_time
+        state: Active
+        text: Variable 'var_rekey_limit_time' is set to '1hour'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_TLSC_EXT.1
+    title: TLS Client Protocol
+    objective: TLS Client Protocol
+    group: controls
+    assessment-requirements:
+      - id: FCS_TLSC_EXT.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FCS_TLSC_EXT.1.1
+    title: Allowed Cipher Suites
+    objective: Allowed Cipher Suites
+    group: controls
+    assessment-requirements:
+      - id: FCS_TLSC_EXT.1.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): configure_crypto_policy (declared by FCS_CKM.1); package_crypto-policies_installed (declared by FCS_CKM.1); enable_fips_mode (declared by FCS_CKM.1); configure_openssl_crypto_policy (declared by FCS_CKM.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_AFL.1
+    title: Authentication failure handling
+    objective: Authentication failure handling
+    group: controls
+    assessment-requirements:
+      - id: accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_deny' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_passwords_pam_faillock_interval
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_interval' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Rule 'accounts_passwords_pam_faillock_unlock_time' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_accounts_passwords_pam_faillock_deny
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_deny' is set to '3'
+        applicability:
+          - rhel8-base
+      - id: var_accounts_passwords_pam_faillock_fail_interval
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_fail_interval' is set to '900'
+        applicability:
+          - rhel8-base
+      - id: var_accounts_passwords_pam_faillock_unlock_time
+        state: Active
+        text: Variable 'var_accounts_passwords_pam_faillock_unlock_time' is set to 'never'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_UAU.1
+    title: Timing of authentication
+    objective: Timing of authentication
+    group: controls
+    assessment-requirements:
+      - id: disable_host_auth
+        state: Active
+        text: Rule 'disable_host_auth' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sshd_disable_empty_passwords
+        state: Active
+        text: Rule 'sshd_disable_empty_passwords' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: require_singleuser_auth
+        state: Active
+        text: Rule 'require_singleuser_auth' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_debug-shell_disabled
+        state: Active
+        text: Rule 'service_debug-shell_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: no_empty_passwords
+        state: Active
+        text: Rule 'no_empty_passwords' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: grub2_disable_recovery
+        state: Active
+        text: Rule 'grub2_disable_recovery' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: grub2_systemd_debug-shell_argument_absent
+        state: Active
+        text: Rule 'grub2_systemd_debug-shell_argument_absent' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: grub2_password
+        state: Active
+        text: Rule 'grub2_password' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_systemd_debug-shell_argument_absent
+        state: Active
+        text: Rule 'zipl_systemd_debug-shell_argument_absent' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_UAU.5
+    title: Multiple Authentication Mechanisms
+    objective: Multiple Authentication Mechanisms
+    group: controls
+    assessment-requirements:
+      - id: FIA_UAU.5-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_openssh-clients_installed (declared by FCS_SSHC_EXT.1); package_openssh-server_installed (declared by FCS_SSHS_EXT.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_X509_EXT.1
+    title: X.509 Certificate Validation
+    objective: X.509 Certificate Validation
+    group: controls
+    assessment-requirements:
+      - id: package_gnutls-utils_installed
+        state: Active
+        text: Rule 'package_gnutls-utils_installed' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_X509_EXT.1.1
+    title: X.509 Certificate Validation - Valid Certificates
+    objective: X.509 Certificate Validation - Valid Certificates
+    group: controls
+    assessment-requirements:
+      - id: FIA_X509_EXT.1.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_gnutls-utils_installed (declared by FIA_X509_EXT.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FIA_X509_EXT.2
+    title: X.509 Certificate Validation - basicConstraints
+    objective: X.509 Certificate Validation - basicConstraints
+    group: controls
+    assessment-requirements:
+      - id: FIA_X509_EXT.2-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_gnutls-utils_installed (declared by FIA_X509_EXT.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FMT_MOF_EXT.1
+    title: Management of security functions behavior
+    objective: Management of security functions behavior
+    group: controls
+    assessment-requirements:
+      - id: package_sudo_installed
+        state: Active
+        text: Rule 'package_sudo_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: logind_session_timeout
+        state: Active
+        text: Rule 'logind_session_timeout' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: selinux_policytype
+        state: Active
+        text: Rule 'selinux_policytype' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: selinux_state
+        state: Active
+        text: Rule 'selinux_state' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_logind_session_timeout
+        state: Active
+        text: Variable 'var_logind_session_timeout' is set to '30_minutes'
+        applicability:
+          - rhel8-base
+      - id: var_selinux_state
+        state: Active
+        text: Variable 'var_selinux_state' is set to 'enforcing'
+        applicability:
+          - rhel8-base
+      - id: var_selinux_policy_name
+        state: Active
+        text: Variable 'var_selinux_policy_name' is set to 'targeted'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FMT_SMF_EXT.1
+    title: Specification of Management Functions
+    objective: Specification of Management Functions
+    group: controls
+    assessment-requirements:
+      - id: package_fapolicyd_installed
+        state: Active
+        text: Rule 'package_fapolicyd_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_fapolicyd_enabled
+        state: Active
+        text: Rule 'service_fapolicyd_enabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: chronyd_client_only
+        state: Active
+        text: Rule 'chronyd_client_only' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_chrony_installed
+        state: Active
+        text: Rule 'package_chrony_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: configure_usbguard_auditbackend
+        state: Active
+        text: Rule 'configure_usbguard_auditbackend' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_usbguard_installed
+        state: Active
+        text: Rule 'package_usbguard_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_usbguard_enabled
+        state: Active
+        text: Rule 'service_usbguard_enabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: usbguard_allow_hid_and_hub
+        state: Active
+        text: Rule 'usbguard_allow_hid_and_hub' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_password_pam_dcredit
+        state: Active
+        text: Rule 'accounts_password_pam_dcredit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_password_pam_lcredit
+        state: Active
+        text: Rule 'accounts_password_pam_lcredit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_password_pam_minlen
+        state: Active
+        text: Rule 'accounts_password_pam_minlen' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_password_pam_ocredit
+        state: Active
+        text: Rule 'accounts_password_pam_ocredit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: accounts_password_pam_ucredit
+        state: Active
+        text: Rule 'accounts_password_pam_ucredit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_firewalld_installed
+        state: Active
+        text: Rule 'package_firewalld_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_firewalld_enabled
+        state: Active
+        text: Rule 'service_firewalld_enabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: kernel_module_can_disabled
+        state: Active
+        text: Rule 'kernel_module_can_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: kernel_module_tipc_disabled
+        state: Active
+        text: Rule 'kernel_module_tipc_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: kernel_module_bluetooth_disabled
+        state: Active
+        text: Rule 'kernel_module_bluetooth_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: kernel_module_sctp_disabled
+        state: Active
+        text: Rule 'kernel_module_sctp_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: service_systemd-coredump_disabled
+        state: Active
+        text: Rule 'service_systemd-coredump_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_core_pattern_empty_string
+        state: Active
+        text: Rule 'sysctl_kernel_core_pattern_empty_string' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_core_uses_pid
+        state: Active
+        text: Rule 'sysctl_kernel_core_uses_pid' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_perf_event_paranoid
+        state: Active
+        text: Rule 'sysctl_kernel_perf_event_paranoid' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_unprivileged_bpf_disabled_accept_default
+        state: Active
+        text: Rule 'sysctl_kernel_unprivileged_bpf_disabled_accept_default' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_dmesg_restrict
+        state: Active
+        text: Rule 'sysctl_kernel_dmesg_restrict' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_kptr_restrict
+        state: Active
+        text: Rule 'sysctl_kernel_kptr_restrict' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_kexec_load_disabled
+        state: Active
+        text: Rule 'sysctl_kernel_kexec_load_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_yama_ptrace_scope
+        state: Active
+        text: Rule 'sysctl_kernel_yama_ptrace_scope' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: sysctl_user_max_user_namespaces
+        state: Active
+        text: Rule 'sysctl_user_max_user_namespaces' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: partition_for_var_log_audit
+        state: Active
+        text: Rule 'partition_for_var_log_audit' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: mount_option_var_log_audit_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nodev' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: mount_option_var_log_audit_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_audit_nosuid' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: mount_option_var_log_audit_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_audit_noexec' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: dnf-automatic_apply_updates
+        state: Active
+        text: Rule 'dnf-automatic_apply_updates' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: timer_dnf-automatic_enabled
+        state: Active
+        text: Rule 'timer_dnf-automatic_enabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: var_password_pam_minlen
+        state: Active
+        text: Variable 'var_password_pam_minlen' is set to '12'
+        applicability:
+          - rhel8-base
+      - id: var_password_pam_ocredit
+        state: Active
+        text: Variable 'var_password_pam_ocredit' is set to '1'
+        applicability:
+          - rhel8-base
+      - id: var_password_pam_dcredit
+        state: Active
+        text: Variable 'var_password_pam_dcredit' is set to '1'
+        applicability:
+          - rhel8-base
+      - id: var_password_pam_ucredit
+        state: Active
+        text: Variable 'var_password_pam_ucredit' is set to '1'
+        applicability:
+          - rhel8-base
+      - id: var_password_pam_lcredit
+        state: Active
+        text: Variable 'var_password_pam_lcredit' is set to '1'
+        applicability:
+          - rhel8-base
+      - id: sysctl_kernel_unprivileged_bpf_disabled_value
+        state: Active
+        text: Variable 'sysctl_kernel_unprivileged_bpf_disabled_value' is set to '2'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FMT_SMF_EXT.1.1
+    title: Management of security functions behavior - Restrict Administrator Functions
+    objective: Management of security functions behavior - Restrict Administrator Functions
+    group: controls
+    assessment-requirements:
+      - id: service_kdump_disabled
+        state: Active
+        text: Rule 'service_kdump_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: use_pam_wheel_for_su
+        state: Active
+        text: Rule 'use_pam_wheel_for_su' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FPT_ASLR_EXT.1
+    title: Address Space Layout Randomization
+    objective: Address Space Layout Randomization
+    group: controls
+    assessment-requirements:
+      - id: grub2_vsyscall_argument
+        state: Active
+        text: Rule 'grub2_vsyscall_argument' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FPT_TUD_EXT.1
+    title: Trusted Update
+    objective: Trusted Update
+    group: controls
+    assessment-requirements:
+      - id: package_dnf-plugin-subscription-manager_installed
+        state: Active
+        text: Rule 'package_dnf-plugin-subscription-manager_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_dnf-automatic_installed
+        state: Active
+        text: Rule 'package_dnf-automatic_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_subscription-manager_installed
+        state: Active
+        text: Rule 'package_subscription-manager_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: ensure_gpgcheck_globally_activated
+        state: Active
+        text: Rule 'ensure_gpgcheck_globally_activated' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: ensure_gpgcheck_local_packages
+        state: Active
+        text: Rule 'ensure_gpgcheck_local_packages' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: ensure_gpgcheck_never_disabled
+        state: Active
+        text: Rule 'ensure_gpgcheck_never_disabled' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: ensure_redhat_gpgkey_installed
+        state: Active
+        text: Rule 'ensure_redhat_gpgkey_installed' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: package_sequoia-sq_installed
+        state: Active
+        text: Rule 'package_sequoia-sq_installed' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FPT_TUD_EXT.2
+    title: Trusted Update for Application Software
+    objective: Trusted Update for Application Software
+    group: controls
+    assessment-requirements:
+      - id: FPT_TUD_EXT.2-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_dnf-plugin-subscription-manager_installed (declared by FPT_TUD_EXT.1); package_dnf-automatic_installed (declared by FPT_TUD_EXT.1); package_subscription-manager_installed (declared by FPT_TUD_EXT.1); ensure_gpgcheck_globally_activated (declared by FPT_TUD_EXT.1); ensure_gpgcheck_local_packages (declared by FPT_TUD_EXT.1); ensure_gpgcheck_never_disabled (declared by FPT_TUD_EXT.1); ensure_redhat_gpgkey_installed (declared by FPT_TUD_EXT.1); package_sequoia-sq_installed (declared by FPT_TUD_EXT.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FPT_TST_EXT.1
+    title: Boot Integrity
+    objective: Boot Integrity
+    group: controls
+    assessment-requirements:
+      - id: zipl_bls_entries_only
+        state: Active
+        text: Rule 'zipl_bls_entries_only' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_bootmap_is_up_to_date
+        state: Active
+        text: Rule 'zipl_bootmap_is_up_to_date' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FTA_SSL.1
+    title: TSF-initiated session locking
+    objective: TSF-initiated session locking
+    group: controls
+    assessment-requirements:
+      - id: FTA_SSL.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): logind_session_timeout (declared by FMT_MOF_EXT.1).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FTA_TAB.1
+    title: Default TOE access banners
+    objective: Default TOE access banners
+    group: controls
+    assessment-requirements:
+      - id: sshd_enable_warning_banner
+        state: Active
+        text: Rule 'sshd_enable_warning_banner' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FTP_ITC_EXT.1
+    title: Trusted channel communication
+    objective: Trusted channel communication
+    group: controls
+    assessment-requirements:
+      - id: FTP_ITC_EXT.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_openssh-clients_installed (declared by FCS_SSHC_EXT.1); package_openssh-server_installed (declared by FCS_SSHS_EXT.1); sshd_disable_gssapi_auth (declared by FCS_SSH_EXT.1.2); sshd_disable_kerb_auth (declared by FCS_SSH_EXT.1.2).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: FTP_ITC_EXT.1.1
+    title: Trusted channel communication - TLS
+    objective: Trusted channel communication - TLS
+    group: controls
+    assessment-requirements:
+      - id: FTP_ITC_EXT.1.1-shared-requirements
+        state: Active
+        text: 'The requirements for this control are declared by other controls in this catalog (requirement ids are unique per catalog): package_openssh-clients_installed (declared by FCS_SSHC_EXT.1); package_openssh-server_installed (declared by FCS_SSHS_EXT.1); sshd_disable_gssapi_auth (declared by FCS_SSH_EXT.1.2); sshd_disable_kerb_auth (declared by FCS_SSH_EXT.1.2).'
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: AVA_VAN.1
+    title: Vulnerability Assessment
+    objective: Vulnerability Assessment
+    group: controls
+    assessment-requirements:
+      - id: grub2_init_on_alloc_argument
+        state: Active
+        text: Rule 'grub2_init_on_alloc_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: grub2_page_alloc_shuffle_argument
+        state: Active
+        text: Rule 'grub2_page_alloc_shuffle_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_init_on_alloc_argument
+        state: Active
+        text: Rule 'zipl_init_on_alloc_argument' MUST be verified
+        applicability:
+          - rhel8-base
+      - id: zipl_page_alloc_shuffle_argument
+        state: Active
+        text: Rule 'zipl_page_alloc_shuffle_argument' MUST be verified
+        applicability:
+          - rhel8-base
+    state: Active
+  - id: accounts_max_concurrent_login_sessions
+    title: accounts_max_concurrent_login_sessions
+    objective: Rule 'accounts_max_concurrent_login_sessions' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_max_concurrent_login_sessions
+        state: Active
+        text: Rule 'accounts_max_concurrent_login_sessions' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_password_pam_difok
+    title: accounts_password_pam_difok
+    objective: Rule 'accounts_password_pam_difok' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_password_pam_difok
+        state: Active
+        text: Rule 'accounts_password_pam_difok' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_password_pam_maxclassrepeat
+    title: accounts_password_pam_maxclassrepeat
+    objective: Rule 'accounts_password_pam_maxclassrepeat' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_password_pam_maxclassrepeat
+        state: Active
+        text: Rule 'accounts_password_pam_maxclassrepeat' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_password_pam_maxrepeat
+    title: accounts_password_pam_maxrepeat
+    objective: Rule 'accounts_password_pam_maxrepeat' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_password_pam_maxrepeat
+        state: Active
+        text: Rule 'accounts_password_pam_maxrepeat' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_password_pam_unix_remember
+    title: accounts_password_pam_unix_remember
+    objective: Rule 'accounts_password_pam_unix_remember' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_password_pam_unix_remember
+        state: Active
+        text: Rule 'accounts_password_pam_unix_remember' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_umask_etc_bashrc
+    title: accounts_umask_etc_bashrc
+    objective: Rule 'accounts_umask_etc_bashrc' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_umask_etc_bashrc
+        state: Active
+        text: Rule 'accounts_umask_etc_bashrc' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_umask_etc_csh_cshrc
+    title: accounts_umask_etc_csh_cshrc
+    objective: Rule 'accounts_umask_etc_csh_cshrc' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_umask_etc_csh_cshrc
+        state: Active
+        text: Rule 'accounts_umask_etc_csh_cshrc' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: accounts_umask_etc_profile
+    title: accounts_umask_etc_profile
+    objective: Rule 'accounts_umask_etc_profile' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: accounts_umask_etc_profile
+        state: Active
+        text: Rule 'accounts_umask_etc_profile' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: auditd_local_events
+    title: auditd_local_events
+    objective: Rule 'auditd_local_events' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: auditd_local_events
+        state: Active
+        text: Rule 'auditd_local_events' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: auditd_write_logs
+    title: auditd_write_logs
+    objective: Rule 'auditd_write_logs' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: auditd_write_logs
+        state: Active
+        text: Rule 'auditd_write_logs' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: chronyd_configure_local_socket
+    title: chronyd_configure_local_socket
+    objective: Rule 'chronyd_configure_local_socket' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: chronyd_configure_local_socket
+        state: Active
+        text: Rule 'chronyd_configure_local_socket' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: chronyd_no_chronyc_network
+    title: chronyd_no_chronyc_network
+    objective: Rule 'chronyd_no_chronyc_network' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: chronyd_no_chronyc_network
+        state: Active
+        text: Rule 'chronyd_no_chronyc_network' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_bashrc_exec_tmux
+    title: configure_bashrc_exec_tmux
+    objective: Rule 'configure_bashrc_exec_tmux' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_bashrc_exec_tmux
+        state: Active
+        text: Rule 'configure_bashrc_exec_tmux' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_bind_crypto_policy
+    title: configure_bind_crypto_policy
+    objective: Rule 'configure_bind_crypto_policy' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_bind_crypto_policy
+        state: Active
+        text: Rule 'configure_bind_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_kerberos_crypto_policy
+    title: configure_kerberos_crypto_policy
+    objective: Rule 'configure_kerberos_crypto_policy' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_kerberos_crypto_policy
+        state: Active
+        text: Rule 'configure_kerberos_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_libreswan_crypto_policy
+    title: configure_libreswan_crypto_policy
+    objective: Rule 'configure_libreswan_crypto_policy' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_libreswan_crypto_policy
+        state: Active
+        text: Rule 'configure_libreswan_crypto_policy' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_tmux_lock_after_time
+    title: configure_tmux_lock_after_time
+    objective: Rule 'configure_tmux_lock_after_time' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_tmux_lock_after_time
+        state: Active
+        text: Rule 'configure_tmux_lock_after_time' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: configure_tmux_lock_command
+    title: configure_tmux_lock_command
+    objective: Rule 'configure_tmux_lock_command' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: configure_tmux_lock_command
+        state: Active
+        text: Rule 'configure_tmux_lock_command' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: coredump_disable_backtraces
+    title: coredump_disable_backtraces
+    objective: Rule 'coredump_disable_backtraces' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: coredump_disable_backtraces
+        state: Active
+        text: Rule 'coredump_disable_backtraces' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: coredump_disable_storage
+    title: coredump_disable_storage
+    objective: Rule 'coredump_disable_storage' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: coredump_disable_storage
+        state: Active
+        text: Rule 'coredump_disable_storage' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: disable_users_coredumps
+    title: disable_users_coredumps
+    objective: Rule 'disable_users_coredumps' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: disable_users_coredumps
+        state: Active
+        text: Rule 'disable_users_coredumps' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: dnf-automatic_security_updates_only
+    title: dnf-automatic_security_updates_only
+    objective: Rule 'dnf-automatic_security_updates_only' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: dnf-automatic_security_updates_only
+        state: Active
+        text: Rule 'dnf-automatic_security_updates_only' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: enable_authselect
+    title: enable_authselect
+    objective: Rule 'enable_authselect' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: enable_authselect
+        state: Active
+        text: Rule 'enable_authselect' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: grub2_kernel_trust_cpu_rng
+    title: grub2_kernel_trust_cpu_rng
+    objective: Rule 'grub2_kernel_trust_cpu_rng' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: grub2_kernel_trust_cpu_rng
+        state: Active
+        text: Rule 'grub2_kernel_trust_cpu_rng' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: grub2_page_poison_argument
+    title: grub2_page_poison_argument
+    objective: Rule 'grub2_page_poison_argument' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: grub2_page_poison_argument
+        state: Active
+        text: Rule 'grub2_page_poison_argument' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: grub2_pti_argument
+    title: grub2_pti_argument
+    objective: Rule 'grub2_pti_argument' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: grub2_pti_argument
+        state: Active
+        text: Rule 'grub2_pti_argument' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: grub2_slub_debug_argument
+    title: grub2_slub_debug_argument
+    objective: Rule 'grub2_slub_debug_argument' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: grub2_slub_debug_argument
+        state: Active
+        text: Rule 'grub2_slub_debug_argument' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: grub2_uefi_password
+    title: grub2_uefi_password
+    objective: Rule 'grub2_uefi_password' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: grub2_uefi_password
+        state: Active
+        text: Rule 'grub2_uefi_password' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: kerberos_disable_no_keytab
+    title: kerberos_disable_no_keytab
+    objective: Rule 'kerberos_disable_no_keytab' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: kerberos_disable_no_keytab
+        state: Active
+        text: Rule 'kerberos_disable_no_keytab' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: kernel_module_atm_disabled
+    title: kernel_module_atm_disabled
+    objective: Rule 'kernel_module_atm_disabled' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: kernel_module_atm_disabled
+        state: Active
+        text: Rule 'kernel_module_atm_disabled' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: kernel_module_cramfs_disabled
+    title: kernel_module_cramfs_disabled
+    objective: Rule 'kernel_module_cramfs_disabled' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: kernel_module_cramfs_disabled
+        state: Active
+        text: Rule 'kernel_module_cramfs_disabled' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: kernel_module_firewire-core_disabled
+    title: kernel_module_firewire-core_disabled
+    objective: Rule 'kernel_module_firewire-core_disabled' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: kernel_module_firewire-core_disabled
+        state: Active
+        text: Rule 'kernel_module_firewire-core_disabled' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_boot_nodev
+    title: mount_option_boot_nodev
+    objective: Rule 'mount_option_boot_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_boot_nodev
+        state: Active
+        text: Rule 'mount_option_boot_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_boot_nosuid
+    title: mount_option_boot_nosuid
+    objective: Rule 'mount_option_boot_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_boot_nosuid
+        state: Active
+        text: Rule 'mount_option_boot_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_dev_shm_nodev
+    title: mount_option_dev_shm_nodev
+    objective: Rule 'mount_option_dev_shm_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_dev_shm_nodev
+        state: Active
+        text: Rule 'mount_option_dev_shm_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_dev_shm_noexec
+    title: mount_option_dev_shm_noexec
+    objective: Rule 'mount_option_dev_shm_noexec' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_dev_shm_noexec
+        state: Active
+        text: Rule 'mount_option_dev_shm_noexec' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_dev_shm_nosuid
+    title: mount_option_dev_shm_nosuid
+    objective: Rule 'mount_option_dev_shm_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_dev_shm_nosuid
+        state: Active
+        text: Rule 'mount_option_dev_shm_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_home_nodev
+    title: mount_option_home_nodev
+    objective: Rule 'mount_option_home_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_home_nodev
+        state: Active
+        text: Rule 'mount_option_home_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_home_nosuid
+    title: mount_option_home_nosuid
+    objective: Rule 'mount_option_home_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_home_nosuid
+        state: Active
+        text: Rule 'mount_option_home_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_nodev_nonroot_local_partitions
+    title: mount_option_nodev_nonroot_local_partitions
+    objective: Rule 'mount_option_nodev_nonroot_local_partitions' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_nodev_nonroot_local_partitions
+        state: Active
+        text: Rule 'mount_option_nodev_nonroot_local_partitions' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_tmp_nodev
+    title: mount_option_tmp_nodev
+    objective: Rule 'mount_option_tmp_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_tmp_nodev
+        state: Active
+        text: Rule 'mount_option_tmp_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_tmp_noexec
+    title: mount_option_tmp_noexec
+    objective: Rule 'mount_option_tmp_noexec' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_tmp_noexec' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_tmp_nosuid
+    title: mount_option_tmp_nosuid
+    objective: Rule 'mount_option_tmp_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_log_nodev
+    title: mount_option_var_log_nodev
+    objective: Rule 'mount_option_var_log_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_log_nodev
+        state: Active
+        text: Rule 'mount_option_var_log_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_log_noexec
+    title: mount_option_var_log_noexec
+    objective: Rule 'mount_option_var_log_noexec' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_log_noexec
+        state: Active
+        text: Rule 'mount_option_var_log_noexec' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_log_nosuid
+    title: mount_option_var_log_nosuid
+    objective: Rule 'mount_option_var_log_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_log_nosuid
+        state: Active
+        text: Rule 'mount_option_var_log_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_nodev
+    title: mount_option_var_nodev
+    objective: Rule 'mount_option_var_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_nodev
+        state: Active
+        text: Rule 'mount_option_var_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_tmp_nodev
+    title: mount_option_var_tmp_nodev
+    objective: Rule 'mount_option_var_tmp_nodev' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_tmp_nodev
+        state: Active
+        text: Rule 'mount_option_var_tmp_nodev' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_tmp_noexec
+    title: mount_option_var_tmp_noexec
+    objective: Rule 'mount_option_var_tmp_noexec' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_tmp_noexec
+        state: Active
+        text: Rule 'mount_option_var_tmp_noexec' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: mount_option_var_tmp_nosuid
+    title: mount_option_var_tmp_nosuid
+    objective: Rule 'mount_option_var_tmp_nosuid' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: mount_option_var_tmp_nosuid
+        state: Active
+        text: Rule 'mount_option_var_tmp_nosuid' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: no_tmux_in_shells
+    title: no_tmux_in_shells
+    objective: Rule 'no_tmux_in_shells' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: no_tmux_in_shells
+        state: Active
+        text: Rule 'no_tmux_in_shells' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: openssl_use_strong_entropy
+    title: openssl_use_strong_entropy
+    objective: Rule 'openssl_use_strong_entropy' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: openssl_use_strong_entropy
+        state: Active
+        text: Rule 'openssl_use_strong_entropy' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_abrt-addon-ccpp_removed
+    title: package_abrt-addon-ccpp_removed
+    objective: Rule 'package_abrt-addon-ccpp_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_abrt-addon-ccpp_removed
+        state: Active
+        text: Rule 'package_abrt-addon-ccpp_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_abrt-addon-kerneloops_removed
+    title: package_abrt-addon-kerneloops_removed
+    objective: Rule 'package_abrt-addon-kerneloops_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_abrt-addon-kerneloops_removed
+        state: Active
+        text: Rule 'package_abrt-addon-kerneloops_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_abrt-cli_removed
+    title: package_abrt-cli_removed
+    objective: Rule 'package_abrt-cli_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_abrt-cli_removed
+        state: Active
+        text: Rule 'package_abrt-cli_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_abrt-plugin-sosreport_removed
+    title: package_abrt-plugin-sosreport_removed
+    objective: Rule 'package_abrt-plugin-sosreport_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_abrt-plugin-sosreport_removed
+        state: Active
+        text: Rule 'package_abrt-plugin-sosreport_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_abrt_removed
+    title: package_abrt_removed
+    objective: Rule 'package_abrt_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_abrt_removed
+        state: Active
+        text: Rule 'package_abrt_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_aide_installed
+    title: package_aide_installed
+    objective: Rule 'package_aide_installed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_aide_installed
+        state: Active
+        text: Rule 'package_aide_installed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_gssproxy_removed
+    title: package_gssproxy_removed
+    objective: Rule 'package_gssproxy_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_gssproxy_removed
+        state: Active
+        text: Rule 'package_gssproxy_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_iprutils_removed
+    title: package_iprutils_removed
+    objective: Rule 'package_iprutils_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_iprutils_removed
+        state: Active
+        text: Rule 'package_iprutils_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_krb5-workstation_removed
+    title: package_krb5-workstation_removed
+    objective: Rule 'package_krb5-workstation_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_krb5-workstation_removed
+        state: Active
+        text: Rule 'package_krb5-workstation_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_libreport-plugin-logger_removed
+    title: package_libreport-plugin-logger_removed
+    objective: Rule 'package_libreport-plugin-logger_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_libreport-plugin-logger_removed
+        state: Active
+        text: Rule 'package_libreport-plugin-logger_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_libreport-plugin-rhtsupport_removed
+    title: package_libreport-plugin-rhtsupport_removed
+    objective: Rule 'package_libreport-plugin-rhtsupport_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_libreport-plugin-rhtsupport_removed
+        state: Active
+        text: Rule 'package_libreport-plugin-rhtsupport_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_nfs-utils_removed
+    title: package_nfs-utils_removed
+    objective: Rule 'package_nfs-utils_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_nfs-utils_removed
+        state: Active
+        text: Rule 'package_nfs-utils_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_policycoreutils-python-utils_installed
+    title: package_policycoreutils-python-utils_installed
+    objective: Rule 'package_policycoreutils-python-utils_installed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_policycoreutils-python-utils_installed
+        state: Active
+        text: Rule 'package_policycoreutils-python-utils_installed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_policycoreutils_installed
+    title: package_policycoreutils_installed
+    objective: Rule 'package_policycoreutils_installed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_policycoreutils_installed
+        state: Active
+        text: Rule 'package_policycoreutils_installed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_python3-abrt-addon_removed
+    title: package_python3-abrt-addon_removed
+    objective: Rule 'package_python3-abrt-addon_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_python3-abrt-addon_removed
+        state: Active
+        text: Rule 'package_python3-abrt-addon_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_rsyslog_installed
+    title: package_rsyslog_installed
+    objective: Rule 'package_rsyslog_installed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_rsyslog_installed
+        state: Active
+        text: Rule 'package_rsyslog_installed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_sendmail_removed
+    title: package_sendmail_removed
+    objective: Rule 'package_sendmail_removed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_sendmail_removed
+        state: Active
+        text: Rule 'package_sendmail_removed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: package_tmux_installed
+    title: package_tmux_installed
+    objective: Rule 'package_tmux_installed' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: package_tmux_installed
+        state: Active
+        text: Rule 'package_tmux_installed' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: partition_for_home
+    title: partition_for_home
+    objective: Rule 'partition_for_home' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: partition_for_home
+        state: Active
+        text: Rule 'partition_for_home' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: partition_for_var
+    title: partition_for_var
+    objective: Rule 'partition_for_var' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: partition_for_var
+        state: Active
+        text: Rule 'partition_for_var' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: partition_for_var_log
+    title: partition_for_var_log
+    objective: Rule 'partition_for_var_log' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: partition_for_var_log
+        state: Active
+        text: Rule 'partition_for_var_log' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: partition_for_var_tmp
+    title: partition_for_var_tmp
+    objective: Rule 'partition_for_var_tmp' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: partition_for_var_tmp
+        state: Active
+        text: Rule 'partition_for_var_tmp' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: securetty_root_login_console_only
+    title: securetty_root_login_console_only
+    objective: Rule 'securetty_root_login_console_only' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: securetty_root_login_console_only
+        state: Active
+        text: Rule 'securetty_root_login_console_only' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: ssh_client_use_strong_rng_csh
+    title: ssh_client_use_strong_rng_csh
+    objective: Rule 'ssh_client_use_strong_rng_csh' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: ssh_client_use_strong_rng_csh
+        state: Active
+        text: Rule 'ssh_client_use_strong_rng_csh' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: ssh_client_use_strong_rng_sh
+    title: ssh_client_use_strong_rng_sh
+    objective: Rule 'ssh_client_use_strong_rng_sh' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: ssh_client_use_strong_rng_sh
+        state: Active
+        text: Rule 'ssh_client_use_strong_rng_sh' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sshd_enable_strictmodes
+    title: sshd_enable_strictmodes
+    objective: Rule 'sshd_enable_strictmodes' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sshd_enable_strictmodes
+        state: Active
+        text: Rule 'sshd_enable_strictmodes' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sshd_set_idle_timeout
+    title: sshd_set_idle_timeout
+    objective: Rule 'sshd_set_idle_timeout' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sshd_set_idle_timeout
+        state: Active
+        text: Rule 'sshd_set_idle_timeout' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sshd_set_keepalive_0
+    title: sshd_set_keepalive_0
+    objective: Rule 'sshd_set_keepalive_0' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sshd_set_keepalive_0
+        state: Active
+        text: Rule 'sshd_set_keepalive_0' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sshd_use_strong_rng
+    title: sshd_use_strong_rng
+    objective: Rule 'sshd_use_strong_rng' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sshd_use_strong_rng
+        state: Active
+        text: Rule 'sshd_use_strong_rng' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_fs_protected_hardlinks
+    title: sysctl_fs_protected_hardlinks
+    objective: Rule 'sysctl_fs_protected_hardlinks' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_fs_protected_hardlinks
+        state: Active
+        text: Rule 'sysctl_fs_protected_hardlinks' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_fs_protected_symlinks
+    title: sysctl_fs_protected_symlinks
+    objective: Rule 'sysctl_fs_protected_symlinks' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_fs_protected_symlinks
+        state: Active
+        text: Rule 'sysctl_fs_protected_symlinks' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_kernel_core_pattern
+    title: sysctl_kernel_core_pattern
+    objective: Rule 'sysctl_kernel_core_pattern' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_kernel_core_pattern
+        state: Active
+        text: Rule 'sysctl_kernel_core_pattern' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_kernel_unprivileged_bpf_disabled
+    title: sysctl_kernel_unprivileged_bpf_disabled
+    objective: Rule 'sysctl_kernel_unprivileged_bpf_disabled' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_kernel_unprivileged_bpf_disabled
+        state: Active
+        text: Rule 'sysctl_kernel_unprivileged_bpf_disabled' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_core_bpf_jit_harden
+    title: sysctl_net_core_bpf_jit_harden
+    objective: Rule 'sysctl_net_core_bpf_jit_harden' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_core_bpf_jit_harden
+        state: Active
+        text: Rule 'sysctl_net_core_bpf_jit_harden' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_accept_redirects
+    title: sysctl_net_ipv4_conf_all_accept_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_all_accept_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_accept_source_route
+    title: sysctl_net_ipv4_conf_all_accept_source_route
+    objective: Rule 'sysctl_net_ipv4_conf_all_accept_source_route' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_log_martians
+    title: sysctl_net_ipv4_conf_all_log_martians
+    objective: Rule 'sysctl_net_ipv4_conf_all_log_martians' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_log_martians' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_rp_filter
+    title: sysctl_net_ipv4_conf_all_rp_filter
+    objective: Rule 'sysctl_net_ipv4_conf_all_rp_filter' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_rp_filter' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_secure_redirects
+    title: sysctl_net_ipv4_conf_all_secure_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_all_secure_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_secure_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_all_send_redirects
+    title: sysctl_net_ipv4_conf_all_send_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_all_send_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_all_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_all_send_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_accept_redirects
+    title: sysctl_net_ipv4_conf_default_accept_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_default_accept_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_accept_source_route
+    title: sysctl_net_ipv4_conf_default_accept_source_route
+    objective: Rule 'sysctl_net_ipv4_conf_default_accept_source_route' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_log_martians
+    title: sysctl_net_ipv4_conf_default_log_martians
+    objective: Rule 'sysctl_net_ipv4_conf_default_log_martians' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_log_martians
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_log_martians' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_rp_filter
+    title: sysctl_net_ipv4_conf_default_rp_filter
+    objective: Rule 'sysctl_net_ipv4_conf_default_rp_filter' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_rp_filter
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_rp_filter' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_secure_redirects
+    title: sysctl_net_ipv4_conf_default_secure_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_default_secure_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_secure_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_secure_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_conf_default_send_redirects
+    title: sysctl_net_ipv4_conf_default_send_redirects
+    objective: Rule 'sysctl_net_ipv4_conf_default_send_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_conf_default_send_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv4_conf_default_send_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts
+    title: sysctl_net_ipv4_icmp_echo_ignore_broadcasts
+    objective: Rule 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_icmp_echo_ignore_broadcasts
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_echo_ignore_broadcasts' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+    title: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+    objective: Rule 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_icmp_ignore_bogus_error_responses
+        state: Active
+        text: Rule 'sysctl_net_ipv4_icmp_ignore_bogus_error_responses' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_ip_forward
+    title: sysctl_net_ipv4_ip_forward
+    objective: Rule 'sysctl_net_ipv4_ip_forward' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_ip_forward
+        state: Active
+        text: Rule 'sysctl_net_ipv4_ip_forward' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv4_tcp_syncookies
+    title: sysctl_net_ipv4_tcp_syncookies
+    objective: Rule 'sysctl_net_ipv4_tcp_syncookies' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv4_tcp_syncookies
+        state: Active
+        text: Rule 'sysctl_net_ipv4_tcp_syncookies' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_all_accept_ra
+    title: sysctl_net_ipv6_conf_all_accept_ra
+    objective: Rule 'sysctl_net_ipv6_conf_all_accept_ra' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_all_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_ra' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_all_accept_redirects
+    title: sysctl_net_ipv6_conf_all_accept_redirects
+    objective: Rule 'sysctl_net_ipv6_conf_all_accept_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_all_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_all_accept_source_route
+    title: sysctl_net_ipv6_conf_all_accept_source_route
+    objective: Rule 'sysctl_net_ipv6_conf_all_accept_source_route' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_all_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_all_accept_source_route' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_default_accept_ra
+    title: sysctl_net_ipv6_conf_default_accept_ra
+    objective: Rule 'sysctl_net_ipv6_conf_default_accept_ra' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_default_accept_ra
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_ra' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_default_accept_redirects
+    title: sysctl_net_ipv6_conf_default_accept_redirects
+    objective: Rule 'sysctl_net_ipv6_conf_default_accept_redirects' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_default_accept_redirects
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_redirects' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: sysctl_net_ipv6_conf_default_accept_source_route
+    title: sysctl_net_ipv6_conf_default_accept_source_route
+    objective: Rule 'sysctl_net_ipv6_conf_default_accept_source_route' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: sysctl_net_ipv6_conf_default_accept_source_route
+        state: Active
+        text: Rule 'sysctl_net_ipv6_conf_default_accept_source_route' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: zipl_page_poison_argument
+    title: zipl_page_poison_argument
+    objective: Rule 'zipl_page_poison_argument' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: zipl_page_poison_argument
+        state: Active
+        text: Rule 'zipl_page_poison_argument' MUST be verified
+        applicability:
+          - rhel8-all
+  - id: zipl_slub_debug_argument
+    title: zipl_slub_debug_argument
+    objective: Rule 'zipl_slub_debug_argument' is satisfied
+    group: rules
+    state: Active
+    assessment-requirements:
+      - id: zipl_slub_debug_argument
+        state: Active
+        text: Rule 'zipl_slub_debug_argument' MUST be verified
+        applicability:
+          - rhel8-all

@@ -1,0 +1,3 @@
+layers:
+  - governance/catalogs/iec_62443-rhel9-catalog.yaml
+  - governance/policies/rhel9-iec-62443-sl2-policy.yaml

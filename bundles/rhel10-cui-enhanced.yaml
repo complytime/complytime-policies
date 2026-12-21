@@ -1,0 +1,3 @@
+layers:
+  - governance/catalogs/rhel10-cui-enhanced-catalog.yaml
+  - governance/policies/rhel10-cui-enhanced-policy.yaml
